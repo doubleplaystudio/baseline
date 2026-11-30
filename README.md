@@ -16,10 +16,10 @@ Diese Single Source of Truth wird per jsDelivr in jedes Projekt geladen. Jedes P
 
 ```html
 <!-- Head -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/doubleplaystudio/baseline@1.2.0/dist/baseline.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/doubleplaystudio/baseline@1.3.0/dist/baseline.min.css">
 
 <!-- Footer, nach allen Libraries -->
-<script src="https://cdn.jsdelivr.net/gh/doubleplaystudio/baseline@1.2.0/dist/baseline.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/doubleplaystudio/baseline@1.3.0/dist/baseline.min.js"></script>
 ```
 
 > **Immer eine feste Version angeben** (`@1.0.0`), niemals `@latest` oder `@main`. Sonst kann ein Update für Projekt C unbemerkt Projekt A verändern.
@@ -66,7 +66,7 @@ Ohne Preloader auf der Seite verhält sich `trigger="preloader"` wie `load`.
 |---|---|---|
 | Nav Underline | `underline` auf `.nav-link-txt` / `.nav-link-txt-transparent` | `nav-underline.js` |
 | Footer Underline | `underline` auf `.footer-link` | `footer-underline.js` |
-| Nav Theme | `data-nav`, `data-nav-bar`, `data-nav-fg`, `data-nav-dropdown`, `data-nav-transparent` | `nav-theme.js` |
+| Nav Theme | `data-nav`, `data-nav-bar`, `data-nav-fg`, `data-nav-dropdown`, `data-nav-transparent`, `data-nav-bg="#ffffff"` | `nav-theme.js` |
 | Counter | `counter="true"`, `data-count`, `counter-delay`, `counter-trigger="load"`, `counter-tip="true"` | `counter.js` |
 | Stroke | `animate-stroke` | `stroke.js` |
 | Tab Checkbox | Checkbox in `.tab-item` | `tab-checkbox.js` |
@@ -81,6 +81,8 @@ Ohne Preloader auf der Seite verhält sich `trigger="preloader"` wie `load`.
 | Page Transition | `.page-transition`, optional `data-no-transition` auf Links | `page-transition.js` |
 | Marquee | `data-draggable-marquee-init`, `-collection`, `-list`, `data-duration`, `data-direction` | `marquee.js` |
 | Bouncy Tabs | `data-bouncy-tabs-init`, `-nav`, `-button`, `-indicator`, `-panel`, `-auto` … | `bouncy-tabs.js` |
+
+**Nav-Farbe je Section:** `data-nav-bg="#ffffff"` auf einer Section färbt die Leiste (`data-nav-bar`), solange die Section dahinter liegt. Sections ohne Attribut behalten die Farbe aus Webflow, `data-nav-transparent` hat Vorrang. Die Nav bekommt dabei `--nav-bar-bg` und `data-nav-bg-active`. Damit lassen sich z. B. Buttons in der Nav projektweise anpassen: `[data-nav][data-nav-bg-active] .button { background: #f1f1f1; }`
 
 Attribute ohne Wert (`underline`, `animate-stroke`) funktionieren auch mit dem alten `="true"`.
 

@@ -11,6 +11,16 @@ Zum Zurückrollen in Webflow einfach die vorherige Versionsnummer in Head und Fo
 
 ---
 
+## [1.3.0] – 2026-11-30
+
+### Neu
+- Nav Theme: `data-nav-bg="#ffffff"` auf einer Section ändert die Farbe der Nav-Leiste, solange die Section hinter der Leiste liegt (z. B. Wechsel zwischen `#fbfbfb` und `#ffffff`). Ohne Attribut gilt die Farbe aus Webflow, `data-nav-transparent` hat Vorrang. Die Nav bekommt `--nav-bar-bg` und `data-nav-bg-active`, z. B. für eigene Button-Farben in der Nav. Weiche Blende wie bei der Transparenz
+- Nav Theme läuft jetzt auch auf Seiten ohne `data-nav-transparent`, sobald eine Section `data-nav-bg` hat
+
+Bestehende Seiten verhalten sich unverändert.
+
+---
+
 ## [1.2.0] – 2026-11-02
 
 ### Neu

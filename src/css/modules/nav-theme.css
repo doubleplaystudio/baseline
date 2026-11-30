@@ -31,6 +31,11 @@
   transition-duration: 0.1s;
 }
 
+/* Leistenfarbe je Section (data-nav-bg), steht vor der Transparenz-Regel */
+[data-nav][data-nav-bg-active] [data-nav-bar] {
+  background-color: var(--nav-bar-bg);
+}
+
 /* Leiste transparent */
 [data-nav][data-nav-theme="transparent"]:not([data-nav-open]) [data-nav-bar] {
   background-color: transparent;

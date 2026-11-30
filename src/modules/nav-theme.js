@@ -18,6 +18,13 @@
                               sind ausgenommen)
      data-nav-dropdown      → Dropdown-Panel (sichtbar = offen)
      data-nav-transparent   → Section hinter transparenter Nav (Hero)
+     data-nav-bg="#ffffff"  → Section, hinter der die Leiste diese Farbe
+                              bekommt (z. B. Wechsel #fbfbfb ↔ #ffffff).
+                              Ohne Attribut gilt die Farbe aus Webflow.
+                              data-nav-transparent hat Vorrang.
+                              Setzt --nav-bar-bg und data-nav-bg-active
+                              auf [data-nav], z. B. für eigene CTA-Farben:
+                              [data-nav][data-nav-bg-active] .button {…}
 
    Farben anpassen (CSS-Variablen, z. B. im Projekt-CSS):
      --nav-transparent-fg   Textfarbe über der Hero (Default #fff)
@@ -31,7 +38,10 @@
 export function initNavTheme() {
   const nav = document.querySelector("[data-nav]");
   const zones = Array.from(document.querySelectorAll("[data-nav-transparent]"));
-  if (!nav || !zones.length) return;
+  const bgZones = Array.from(document.querySelectorAll("[data-nav-bg]"));
+  if (!nav || (!zones.length && !bgZones.length)) return;
+  const bar = nav.querySelector("[data-nav-bar]") || nav;
+  let currentBg = null;
 
   // Transparent, solange eine markierte Section unter die Unterkante der Nav reicht
   let frame = null;
@@ -44,6 +54,23 @@ export function initNavTheme() {
     });
     if (behind) nav.setAttribute("data-nav-theme", "transparent");
     else nav.removeAttribute("data-nav-theme");
+
+    // Leistenfarbe: Section, die hinter der Mitte der Leiste liegt
+    if (bgZones.length) {
+      const b = bar.getBoundingClientRect();
+      const y = b.top + b.height / 2;
+      const zone = bgZones.find((z) => {
+        const r = z.getBoundingClientRect();
+        return r.top <= y && r.bottom > y;
+      });
+      const color = zone ? zone.getAttribute("data-nav-bg") : null;
+      if (color !== currentBg) {
+        currentBg = color;
+        if (color) nav.style.setProperty("--nav-bar-bg", color);
+        else nav.style.removeProperty("--nav-bar-bg");
+        nav.toggleAttribute("data-nav-bg-active", !!color);
+      }
+    }
   }
   function schedule() {
     if (!frame) frame = requestAnimationFrame(update);
