@@ -11,6 +11,13 @@ Zum Zurückrollen in Webflow einfach die vorherige Versionsnummer in Head und Fo
 
 ---
 
+## [1.4.2] – 2026-12-01
+
+### Geändert
+- Accordion: Standard-Abstand zwischen Frage und Antwort von `1rem` auf `0.5rem`. Wer den alten Wert will, setzt `--accordion-gap: 1rem` (z. B. die Double-Play-Website beim Update)
+
+---
+
 ## [1.4.1] – 2026-12-01
 
 ### Verbessert

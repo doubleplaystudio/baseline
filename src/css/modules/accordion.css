@@ -18,5 +18,5 @@
    bei geschlossener Frage mit der Höhe 0 verschwindet und die
    Interaction nicht stört. Pro Projekt über --accordion-gap. */
 [data-accordion-content] > :first-child {
-  margin-top: var(--accordion-gap, 1rem);
+  margin-top: var(--accordion-gap, 0.5rem);
 }
