@@ -81,7 +81,7 @@ Ohne Preloader auf der Seite verhält sich `trigger="preloader"` wie `load`.
 | Page Transition | `.page-transition`, optional `data-no-transition` auf Links | `page-transition.js` |
 | Marquee | `data-draggable-marquee-init`, `-collection`, `-list`, `data-duration`, `data-direction` | `marquee.js` |
 | Bouncy Tabs | `data-bouncy-tabs-init`, `-nav`, `-button`, `-indicator`, `-panel`, `-auto` … | `bouncy-tabs.js` |
-| Accordion | `data-accordion` (`="single"`), `data-accordion-schema`, `-item`, `-trigger`, `-question`, `-content` | `accordion.js` |
+| Accordion | `data-accordion` (`="single"`), `data-accordion-item`, `-trigger`, `-content` | `accordion.js` |
 
 **Nav-Farbe je Section:** `data-nav-bg="#ffffff"` auf einer Section färbt die Leiste (`data-nav-bar`), solange die Section dahinter liegt. Sections ohne Attribut behalten die Farbe aus Webflow, `data-nav-transparent` hat Vorrang. Die Nav bekommt dabei `--nav-bar-bg` und `data-nav-bg-active`. Damit lassen sich z. B. Buttons in der Nav projektweise anpassen: `[data-nav][data-nav-bg-active] .button { background: #f1f1f1; }`
 
@@ -90,13 +90,19 @@ Ohne Preloader auf der Seite verhält sich `trigger="preloader"` wie `load`.
 | Attribut | Wo | Funktion |
 |---|---|---|
 | `data-accordion` | Wrapper, z. B. Collection List | Gruppe. `="single"`: nur eine Frage gleichzeitig offen |
-| `data-accordion-schema` | Wrapper | erzeugt FAQPage-Schema (JSON-LD) aus Fragen und Antworten |
 | `data-accordion-trigger` | Element mit der Click-Interaction | bekommt `role="button"`, Tastatur (Enter/Leertaste), `aria-expanded`, `aria-controls` |
-| `data-accordion-content` | Antwort-Wrapper | erkennt offen/zu, Quelle für die Antwort im Schema |
-| `data-accordion-question` | Fragetext (optional) | sonst wird die erste Überschrift im Trigger genommen |
+| `data-accordion-content` | Antwort-Wrapper | erkennt offen/zu |
 | `data-accordion-item` | eine Frage (optional) | nur nötig, wenn Trigger und Antwort Geschwister sind |
 
-Schema: ein FAQPage pro Seite, mehrere Wrapper werden zusammengefasst. Steht schon ein FAQPage im Custom Code der Seite, erzeugt Baseline keins. Hinweis: Google zeigt FAQ-Rich-Results seit 2023 nur noch für Behörden- und Gesundheitsseiten. Das Schema hilft trotzdem beim Verständnis der Seite und bei Bing und AI-Suchen.
+**FAQ-Schema (Microdata, direkt in Webflow):** nicht per JS, damit es im statischen HTML steht und auch AI-Crawler ohne JavaScript es lesen. Nur ein FAQPage pro Seite.
+
+| Element | Attribute |
+|---|---|
+| Collection List Wrapper | `itemscope`, `itemtype="https://schema.org/FAQPage"` |
+| Collection Item | `itemscope`, `itemprop="mainEntity"`, `itemtype="https://schema.org/Question"` |
+| Frage (Heading) | `itemprop="name"` |
+| Antwort-Wrapper | `itemscope`, `itemprop="acceptedAnswer"`, `itemtype="https://schema.org/Answer"` |
+| Rich Text der Antwort | `itemprop="text"` |
 
 Attribute ohne Wert (`underline`, `animate-stroke`) funktionieren auch mit dem alten `="true"`.
 

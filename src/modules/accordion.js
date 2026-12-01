@@ -6,82 +6,27 @@
    Das Modul ergänzt nur:
      - nur eine Frage gleichzeitig offen (optional)
      - Tastatur + aria-expanded / aria-controls
-     - FAQPage-Schema (JSON-LD) für SEO (optional)
 
    Struktur:
      [data-accordion]                   → Wrapper, z. B. Collection List
        ="single"                        → nur eine Frage gleichzeitig offen
-       data-accordion-schema            → FAQPage-Schema erzeugen
        [data-accordion-item]            → eine Frage (optional, sonst = Trigger)
          [data-accordion-trigger]       → Element mit der Click-Interaction
-           [data-accordion-question]    → Fragetext (optional, sonst erste Überschrift)
          [data-accordion-content]       → Antwort-Wrapper (geschlossen = Höhe 0)
 
    Startet eine Frage offen (Interaction "on page load"),
    erkennt das Modul das über die Höhe des Contents.
 
-   Schema: Ein FAQPage pro Seite. Mehrere Wrapper mit
-   data-accordion-schema werden zusammengefasst. Hat die
-   Seite schon ein FAQPage im Custom Code, wird keins erzeugt.
+   SEO: FAQ-Schema bewusst nicht per JS, sondern als Microdata
+   direkt in Webflow (statisches HTML, auch für AI-Crawler
+   ohne JavaScript lesbar). Rezept: README → Accordion / FAQ.
    ===================================================== */
 
-const HEADING = "h1, h2, h3, h4, h5, h6";
-const BLOCKS = "p, li, h2, h3, h4, h5, h6, blockquote";
 let uid = 0;
-
-const clean = (s) => (s || "").replace(/\s+/g, " ").trim();
-
-function answerText(content) {
-  const blocks = content.querySelectorAll(BLOCKS);
-  if (!blocks.length) return clean(content.textContent);
-  return clean([...blocks].map((b) => b.textContent).join(" "));
-}
-
-function questionText(item, trigger, content) {
-  const q =
-    item.querySelector("[data-accordion-question]") ||
-    trigger.querySelector(HEADING) ||
-    item.querySelector(HEADING);
-  if (q && !content.contains(q)) return clean(q.textContent);
-  // Fallback: Text des Triggers ohne den Antwort-Teil
-  const copy = trigger.cloneNode(true);
-  copy.querySelectorAll("[data-accordion-content]").forEach((c) => c.remove());
-  return clean(copy.textContent);
-}
-
-function hasFaqSchema() {
-  return [...document.querySelectorAll('script[type="application/ld+json"]')].some(
-    (s) => /"FAQPage"/.test(s.textContent)
-  );
-}
-
-function injectSchema(entries) {
-  if (!entries.length) return;
-  if (hasFaqSchema()) {
-    console.info("[Baseline] Accordion: FAQPage-Schema existiert bereits, keins erzeugt.");
-    return;
-  }
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: entries.map((e) => ({
-      "@type": "Question",
-      name: e.q,
-      acceptedAnswer: { "@type": "Answer", text: e.a },
-    })),
-  };
-  const s = document.createElement("script");
-  s.type = "application/ld+json";
-  s.setAttribute("data-accordion-schema-output", "");
-  s.textContent = JSON.stringify(schema);
-  document.head.appendChild(s);
-}
 
 export function initAccordion() {
   const groups = document.querySelectorAll("[data-accordion]");
   if (!groups.length) return;
-
-  const schemaEntries = [];
 
   groups.forEach((group) => {
     const single = group.getAttribute("data-accordion") === "single";
@@ -114,12 +59,6 @@ export function initAccordion() {
             trigger.click();
           }
         });
-      }
-
-      if (group.hasAttribute("data-accordion-schema")) {
-        const q = questionText(item, trigger, content);
-        const a = answerText(content);
-        if (q && a) schemaEntries.push({ q, a });
       }
     });
 
@@ -161,6 +100,4 @@ export function initAccordion() {
       { once: true }
     );
   });
-
-  injectSchema(schemaEntries);
 }

@@ -16,10 +16,10 @@ Zum Zurückrollen in Webflow einfach die vorherige Versionsnummer in Head und Fo
 ### Neu
 - Modul **Accordion**: Ergänzung für FAQ-Akkordeons, die mit einer Webflow Interaction öffnen und schließen. Die Interaction bleibt unverändert
   - `data-accordion="single"` auf dem Wrapper: nur eine Frage gleichzeitig offen. Öffnet man eine neue, schließt die vorherige (das Modul klickt sie über die bestehende Interaction zu). Mehrere Listen auf einer Seite beeinflussen sich nicht
-  - `data-accordion-schema` auf dem Wrapper: erzeugt FAQPage-Schema (JSON-LD) aus Fragen und Antworten. Ein Schema pro Seite, kein zweites, wenn die Seite schon eins hat
   - Barrierefreiheit: Trigger bekommen `role="button"`, `tabindex`, `aria-expanded`, `aria-controls` und lassen sich mit Enter/Leertaste bedienen
   - Zustand wird pro Klick mitgezählt, damit schnelles Klicken während der Animation nichts durcheinanderbringt
-- Attribute: `data-accordion`, `data-accordion-schema`, `data-accordion-trigger`, `data-accordion-content`, optional `data-accordion-question`, `data-accordion-item`
+- Attribute: `data-accordion`, `data-accordion-trigger`, `data-accordion-content`, optional `data-accordion-item`
+- README: Rezept für FAQ-Schema als Microdata (`itemscope`/`itemprop`) direkt in Webflow
 
 Bestehende Seiten verhalten sich unverändert.
 
