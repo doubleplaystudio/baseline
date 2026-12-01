@@ -16,10 +16,10 @@ Diese Single Source of Truth wird per jsDelivr in jedes Projekt geladen. Jedes P
 
 ```html
 <!-- Head -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/doubleplaystudio/baseline@1.4.0/dist/baseline.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/doubleplaystudio/baseline@1.4.1/dist/baseline.min.css">
 
 <!-- Footer, nach allen Libraries -->
-<script src="https://cdn.jsdelivr.net/gh/doubleplaystudio/baseline@1.4.0/dist/baseline.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/doubleplaystudio/baseline@1.4.1/dist/baseline.min.js"></script>
 ```
 
 > **Immer eine feste Version angeben** (`@1.0.0`), niemals `@latest` oder `@main`. Sonst kann ein Update für Projekt C unbemerkt Projekt A verändern.
@@ -91,7 +91,7 @@ Ohne Preloader auf der Seite verhält sich `trigger="preloader"` wie `load`.
 |---|---|---|
 | `data-accordion` | Wrapper, z. B. Collection List | Gruppe. `="single"`: nur eine Frage gleichzeitig offen |
 | `data-accordion-trigger` | Element mit der Click-Interaction | bekommt `role="button"`, Tastatur (Enter/Leertaste), `aria-expanded`, `aria-controls` |
-| `data-accordion-content` | Antwort-Wrapper | erkennt offen/zu |
+| `data-accordion-content` | Antwort-Wrapper | erkennt offen/zu. Erstes Kind bekommt `margin-top: var(--accordion-gap, 1rem)` als Abstand zur Frage |
 | `data-accordion-item` | eine Frage (optional) | nur nötig, wenn Trigger und Antwort Geschwister sind |
 
 **FAQ-Schema (Microdata, direkt in Webflow):** nicht per JS, damit es im statischen HTML steht und auch AI-Crawler ohne JavaScript es lesen. Nur ein FAQPage pro Seite.

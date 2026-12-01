@@ -11,6 +11,15 @@ Zum Zurückrollen in Webflow einfach die vorherige Versionsnummer in Head und Fo
 
 ---
 
+## [1.4.1] – 2026-12-01
+
+### Verbessert
+- Accordion: Abstand zwischen Frage und Antwort jetzt in Baseline. Das erste Kind von `[data-accordion-content]` bekommt `margin-top: 1rem`, pro Projekt anpassbar über `--accordion-gap`. Der Abstand sitzt im Content, verschwindet also mit der geschlossenen Frage und stört die Interaction nicht (wie auf der Double-Play-Website)
+
+Seiten mit `data-accordion-content` bekommen 1rem Abstand über der Antwort. Bisher hatte nur v1.4.0 dieses Attribut.
+
+---
+
 ## [1.4.0] – 2026-12-01
 
 ### Neu

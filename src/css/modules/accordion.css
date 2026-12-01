@@ -1,6 +1,7 @@
 /* =====================================================
    Accordion
-   Optik kommt aus Webflow, hier nur Bedienung.
+   Optik kommt aus Webflow, hier nur Bedienung
+   und der Abstand Frage → Antwort.
    ===================================================== */
 
 [data-accordion-trigger] {
@@ -10,4 +11,12 @@
 [data-accordion-trigger]:focus-visible {
   outline: 1px solid currentColor;
   outline-offset: 0.25rem;
+}
+
+/* Abstand zwischen Frage und Antwort.
+   Sitzt im Content (nicht als Margin am Wrapper), damit er
+   bei geschlossener Frage mit der Höhe 0 verschwindet und die
+   Interaction nicht stört. Pro Projekt über --accordion-gap. */
+[data-accordion-content] > :first-child {
+  margin-top: var(--accordion-gap, 1rem);
 }
