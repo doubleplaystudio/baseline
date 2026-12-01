@@ -39,6 +39,7 @@ import { initCopyEmailClipboard } from "./modules/copy-email.js";
 import { initPageTransition } from "./modules/page-transition.js";
 import { initDraggableMarquee } from "./modules/marquee.js";
 import { initBouncyContentTabs } from "./modules/bouncy-tabs.js";
+import { initAccordion } from "./modules/accordion.js";
 
 
 /* -----------------------------------------------------
@@ -98,6 +99,7 @@ const modules = [
   initPageTransition,
   initDraggableMarquee,
   initBouncyContentTabs,
+  initAccordion,
 ];
 
 if (setup()) {

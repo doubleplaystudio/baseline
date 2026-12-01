@@ -16,10 +16,10 @@ Diese Single Source of Truth wird per jsDelivr in jedes Projekt geladen. Jedes P
 
 ```html
 <!-- Head -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/doubleplaystudio/baseline@1.3.0/dist/baseline.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/doubleplaystudio/baseline@1.4.0/dist/baseline.min.css">
 
 <!-- Footer, nach allen Libraries -->
-<script src="https://cdn.jsdelivr.net/gh/doubleplaystudio/baseline@1.3.0/dist/baseline.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/doubleplaystudio/baseline@1.4.0/dist/baseline.min.js"></script>
 ```
 
 > **Immer eine feste Version angeben** (`@1.0.0`), niemals `@latest` oder `@main`. Sonst kann ein Update für Projekt C unbemerkt Projekt A verändern.
@@ -81,8 +81,22 @@ Ohne Preloader auf der Seite verhält sich `trigger="preloader"` wie `load`.
 | Page Transition | `.page-transition`, optional `data-no-transition` auf Links | `page-transition.js` |
 | Marquee | `data-draggable-marquee-init`, `-collection`, `-list`, `data-duration`, `data-direction` | `marquee.js` |
 | Bouncy Tabs | `data-bouncy-tabs-init`, `-nav`, `-button`, `-indicator`, `-panel`, `-auto` … | `bouncy-tabs.js` |
+| Accordion | `data-accordion` (`="single"`), `data-accordion-schema`, `-item`, `-trigger`, `-question`, `-content` | `accordion.js` |
 
 **Nav-Farbe je Section:** `data-nav-bg="#ffffff"` auf einer Section färbt die Leiste (`data-nav-bar`), solange die Section dahinter liegt. Sections ohne Attribut behalten die Farbe aus Webflow, `data-nav-transparent` hat Vorrang. Die Nav bekommt dabei `--nav-bar-bg` und `data-nav-bg-active`. Damit lassen sich z. B. Buttons in der Nav projektweise anpassen: `[data-nav][data-nav-bg-active] .button { background: #f1f1f1; }`
+
+**Accordion / FAQ:** Öffnen und Schließen bleibt bei der Webflow Interaction (Trigger "Mouse click (tap)", 1. Klick auf, 2. Klick zu, geschlossen = Höhe 0). Baseline ergänzt:
+
+| Attribut | Wo | Funktion |
+|---|---|---|
+| `data-accordion` | Wrapper, z. B. Collection List | Gruppe. `="single"`: nur eine Frage gleichzeitig offen |
+| `data-accordion-schema` | Wrapper | erzeugt FAQPage-Schema (JSON-LD) aus Fragen und Antworten |
+| `data-accordion-trigger` | Element mit der Click-Interaction | bekommt `role="button"`, Tastatur (Enter/Leertaste), `aria-expanded`, `aria-controls` |
+| `data-accordion-content` | Antwort-Wrapper | erkennt offen/zu, Quelle für die Antwort im Schema |
+| `data-accordion-question` | Fragetext (optional) | sonst wird die erste Überschrift im Trigger genommen |
+| `data-accordion-item` | eine Frage (optional) | nur nötig, wenn Trigger und Antwort Geschwister sind |
+
+Schema: ein FAQPage pro Seite, mehrere Wrapper werden zusammengefasst. Steht schon ein FAQPage im Custom Code der Seite, erzeugt Baseline keins. Hinweis: Google zeigt FAQ-Rich-Results seit 2023 nur noch für Behörden- und Gesundheitsseiten. Das Schema hilft trotzdem beim Verständnis der Seite und bei Bing und AI-Suchen.
 
 Attribute ohne Wert (`underline`, `animate-stroke`) funktionieren auch mit dem alten `="true"`.
 

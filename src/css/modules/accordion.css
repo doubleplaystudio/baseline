@@ -1,0 +1,13 @@
+/* =====================================================
+   Accordion
+   Optik kommt aus Webflow, hier nur Bedienung.
+   ===================================================== */
+
+[data-accordion-trigger] {
+  cursor: pointer;
+}
+
+[data-accordion-trigger]:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 0.25rem;
+}

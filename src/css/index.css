@@ -25,6 +25,7 @@
 @import "./modules/reveal.css";
 @import "./modules/copy-email.css";
 @import "./modules/bouncy-tabs.css";
+@import "./modules/accordion.css";
 
 /* 3. Vendor-Overrides */
 @import "./vendor/swiper.css";
