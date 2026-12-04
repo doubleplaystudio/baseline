@@ -11,6 +11,15 @@ Zum Zurückrollen in Webflow einfach die vorherige Versionsnummer in Head und Fo
 
 ---
 
+## [1.6.0] – 2026-12-04
+
+### Neu
+- Nav Theme: `data-nav-dim` – Div als erstes Kind von `[data-nav]` dunkelt die Seite ab, solange ein Dropdown offen ist (`data-nav-dim="menu"` auch beim Mobile-Menü). Farbe/Stärke über `--nav-dim-color`
+- `<html>` bekommt `data-nav-dropdown-open` / `data-nav-menu-open` für eigene Effekte
+- Offen-Erkennung (`data-nav-open`) läuft jetzt auch auf Seiten ohne `data-nav-transparent` / `data-nav-bg`
+
+---
+
 ## [1.5.0] – 2026-12-04
 
 ### Neu

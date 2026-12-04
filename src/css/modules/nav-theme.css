@@ -57,3 +57,19 @@
 [data-nav][data-nav-theme="transparent"]:not([data-nav-open]) [data-nav-fg] svg:not([data-nav-dropdown] *) {
   filter: brightness(0) invert(1);
 }
+
+/* Seite abdunkeln, solange ein Dropdown offen ist ([data-nav-dim] als
+   erstes Kind von [data-nav]: liegt unter der Leiste, über der Seite) */
+[data-nav-dim] {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--nav-dim-color, rgba(0, 0, 0, 0.4));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+html[data-nav-dropdown-open] [data-nav-dim],
+html[data-nav-menu-open] [data-nav-dim="menu"] {
+  opacity: 1;
+}

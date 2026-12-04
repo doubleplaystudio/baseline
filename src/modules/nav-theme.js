@@ -31,6 +31,12 @@
    Farben anpassen (CSS-Variablen, z. B. im Projekt-CSS):
      --nav-transparent-fg   Textfarbe über der Hero (Default #fff)
 
+   Seite abdunkeln, solange ein Dropdown offen ist:
+     data-nav-dim           → leerer Div als erstes Kind von [data-nav]
+                              (liegt dann unter der Leiste, über der Seite)
+     data-nav-dim="menu"    → dunkelt zusätzlich beim Mobile-Menü ab
+     --nav-dim-color        Farbe/Stärke (Default rgba(0,0,0,.4))
+
    Mobile-Menü: erkannt über Webflows .w-nav-button.w--open
    Scrollt die Seite in einem Container (z. B. Snap Scrolling),
    wird das ebenfalls erkannt (Scroll-Events im Capture).
@@ -41,7 +47,9 @@ export function initNavTheme() {
   const nav = document.querySelector("[data-nav]");
   const zones = Array.from(document.querySelectorAll("[data-nav-transparent]"));
   const bgZones = Array.from(document.querySelectorAll("[data-nav-bg]"));
-  if (!nav || (!zones.length && !bgZones.length)) return;
+  if (!nav) return;
+  initNavOpen(nav);
+  if (!zones.length && !bgZones.length) return;
   const bar = nav.querySelector("[data-nav-bar]") || nav;
   let currentBg = null;
 
@@ -82,15 +90,22 @@ export function initNavTheme() {
   document.addEventListener("scroll", schedule, { capture: true, passive: true });
   window.addEventListener("resize", schedule);
   update();
+}
 
-  // Offen: Dropdown sichtbar (Webflow-Interaction) oder Mobile-Menü offen
+// Offen: Dropdown sichtbar (Webflow-Interaction) oder Mobile-Menü offen.
+// Setzt data-nav-open auf [data-nav] und – für Seiten-Abdunklung ([data-nav-dim]) –
+// data-nav-dropdown-open bzw. data-nav-menu-open auf <html>.
+function initNavOpen(nav) {
   const dropdowns = Array.from(nav.querySelectorAll("[data-nav-dropdown]"));
   const menuBtn = nav.querySelector(".w-nav-button");
+  const root = document.documentElement;
 
   function syncOpen() {
     const dropdownOpen = dropdowns.some((d) => getComputedStyle(d).display !== "none");
     const menuOpen = !!(menuBtn && menuBtn.classList.contains("w--open"));
     nav.toggleAttribute("data-nav-open", dropdownOpen || menuOpen);
+    root.toggleAttribute("data-nav-dropdown-open", dropdownOpen);
+    root.toggleAttribute("data-nav-menu-open", menuOpen);
   }
 
   const mo = new MutationObserver(syncOpen);
