@@ -11,6 +11,13 @@ Zum Zurückrollen in Webflow einfach die vorherige Versionsnummer in Head und Fo
 
 ---
 
+## [1.6.1] – 2026-12-04
+
+### Fix
+- `data-nav-dim`: Höhe/Breite aus Webflow (z. B. Höhe 0 für einen aufgeräumten Designer) werden überschrieben, das Overlay bleibt live bildschirmfüllend
+
+---
+
 ## [1.6.0] – 2026-12-04
 
 ### Neu
