@@ -21,6 +21,8 @@
      data-nav-bg="#ffffff"  → Section, hinter der die Leiste diese Farbe
                               bekommt (z. B. Wechsel #fbfbfb ↔ #ffffff).
                               Ohne Attribut gilt die Farbe aus Webflow.
+                              Das Dropdown (data-nav-dropdown) bekommt
+                              dieselbe Farbe.
                               data-nav-transparent hat Vorrang.
                               Setzt --nav-bar-bg und data-nav-bg-active
                               auf [data-nav], z. B. für eigene CTA-Farben:

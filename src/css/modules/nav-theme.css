@@ -31,9 +31,15 @@
   transition-duration: 0.1s;
 }
 
-/* Leistenfarbe je Section (data-nav-bg), steht vor der Transparenz-Regel */
-[data-nav][data-nav-bg-active] [data-nav-bar] {
+/* Leistenfarbe je Section (data-nav-bg), steht vor der Transparenz-Regel.
+   Das Dropdown-Panel übernimmt dieselbe Farbe, damit Leiste und
+   Dropdown zusammen eine Fläche bilden. */
+[data-nav][data-nav-bg-active] [data-nav-bar],
+[data-nav][data-nav-bg-active] [data-nav-dropdown] {
   background-color: var(--nav-bar-bg);
+}
+[data-nav-dropdown] {
+  transition: background-color 0.4s ease;
 }
 
 /* Leiste transparent */

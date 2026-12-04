@@ -11,6 +11,13 @@ Zum Zurückrollen in Webflow einfach die vorherige Versionsnummer in Head und Fo
 
 ---
 
+## [1.5.0] – 2026-12-04
+
+### Neu
+- Nav Theme: Das Dropdown-Panel (`data-nav-dropdown`) übernimmt die Farbe aus `data-nav-bg`, genau wie die Leiste. Ohne `data-nav-bg` bleibt die Farbe aus Webflow. Weiche Blende beim Wechsel
+
+---
+
 ## [1.4.2] – 2026-12-01
 
 ### Geändert
