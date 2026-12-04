@@ -11,6 +11,14 @@ Zum Zurückrollen in Webflow einfach die vorherige Versionsnummer in Head und Fo
 
 ---
 
+## [1.7.1] – 2026-12-04
+
+### Fix
+- Offenes Mobile-Menü übernimmt die Farbe aus `data-nav-bg` (wie Leiste und Dropdown)
+- Mobile-Menü füllt den Bildschirm auch bei eingefahrenen Browser-Leisten (Chrome Mobile): `100dvh` statt `100svh`
+
+---
+
 ## [1.7.0] – 2026-12-04
 
 ### Neu

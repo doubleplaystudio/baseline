@@ -35,7 +35,8 @@
    Das Dropdown-Panel übernimmt dieselbe Farbe, damit Leiste und
    Dropdown zusammen eine Fläche bilden. */
 [data-nav][data-nav-bg-active] [data-nav-bar],
-[data-nav][data-nav-bg-active] [data-nav-dropdown] {
+[data-nav][data-nav-bg-active] [data-nav-dropdown],
+[data-nav][data-nav-bg-active] .w-nav-overlay .w-nav-menu {
   background-color: var(--nav-bar-bg);
 }
 [data-nav-dropdown] {
@@ -85,6 +86,8 @@ html[data-nav-menu-open] [data-nav-dim="menu"] {
 @media (max-width: 991px) {
   [data-nav] .w-nav-overlay .w-nav-menu {
     height: calc(100svh - var(--nav-bar-h, 0px));
+    /* dvh: füllt auch, wenn die Browser-Leisten (z. B. Chrome Mobile) eingefahren sind */
+    height: calc(100dvh - var(--nav-bar-h, 0px));
     overflow-y: auto;
     overscroll-behavior: contain;
   }
