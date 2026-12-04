@@ -79,3 +79,17 @@ html[data-nav-dropdown-open] [data-nav-dim],
 html[data-nav-menu-open] [data-nav-dim="menu"] {
   opacity: 1;
 }
+
+/* Mobile-Menü: immer volle Bildschirmhöhe (minus Leiste), scrollt in sich,
+   Seite dahinter bleibt stehen */
+@media (max-width: 991px) {
+  [data-nav] .w-nav-overlay .w-nav-menu {
+    height: calc(100svh - var(--nav-bar-h, 0px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  html[data-nav-menu-open],
+  html[data-nav-menu-open] body {
+    overflow: hidden;
+  }
+}

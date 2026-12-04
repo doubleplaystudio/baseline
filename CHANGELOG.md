@@ -11,6 +11,17 @@ Zum Zurückrollen in Webflow einfach die vorherige Versionsnummer in Head und Fo
 
 ---
 
+## [1.7.0] – 2026-12-04
+
+### Neu
+- Mobile-Menü ist unter 992 px immer `100svh` hoch (minus Leiste, Variable `--nav-bar-h`) und scrollt bei Bedarf in sich
+- Seite hinter dem offenen Mobile-Menü scrollt nicht mehr mit (auch mit Lenis)
+
+### Fix
+- Nav blieb nach dem Schließen des Mobile-Menüs weiß, wenn im offenen Menü gescrollt wurde – der Zustand (z. B. transparent über der Hero) wird jetzt nach dem Schließen neu gemessen
+
+---
+
 ## [1.6.1] – 2026-12-04
 
 ### Fix

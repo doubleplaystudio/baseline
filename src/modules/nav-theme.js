@@ -38,6 +38,9 @@
      --nav-dim-color        Farbe/Stärke (Default rgba(0,0,0,.4))
 
    Mobile-Menü: erkannt über Webflows .w-nav-button.w--open
+     – Menü ist unter 992 px immer 100svh hoch (minus Leiste) und
+       scrollt bei Bedarf in sich, die Seite dahinter bleibt stehen
+     – nach dem Schließen wird der Nav-Zustand neu gemessen
    Scrollt die Seite in einem Container (z. B. Snap Scrolling),
    wird das ebenfalls erkannt (Scroll-Events im Capture).
    CSS: css/modules/nav-theme.css
@@ -48,7 +51,8 @@ export function initNavTheme() {
   const zones = Array.from(document.querySelectorAll("[data-nav-transparent]"));
   const bgZones = Array.from(document.querySelectorAll("[data-nav-bg]"));
   if (!nav) return;
-  initNavOpen(nav);
+  let onOpenChange = null;
+  initNavOpen(nav, () => onOpenChange && onOpenChange());
   if (!zones.length && !bgZones.length) return;
   const bar = nav.querySelector("[data-nav-bar]") || nav;
   let currentBg = null;
@@ -57,6 +61,9 @@ export function initNavTheme() {
   let frame = null;
   function update() {
     frame = null;
+    // Mobile-Menü offen: Webflow verschiebt den Inhalt dahinter, die Messung
+    // wäre falsch – Zustand halten und nach dem Schließen neu berechnen
+    if (document.documentElement.hasAttribute("data-nav-menu-open")) return;
     const navBottom = nav.getBoundingClientRect().bottom;
     const behind = zones.some((z) => {
       const r = z.getBoundingClientRect();
@@ -89,16 +96,25 @@ export function initNavTheme() {
   // Capture: fängt auch Scrollen in Containern ab (scroll-Events bubbeln nicht)
   document.addEventListener("scroll", schedule, { capture: true, passive: true });
   window.addEventListener("resize", schedule);
+  // nach Öffnen/Schließen neu messen (sofort und nach Webflows Schließ-Animation)
+  onOpenChange = () => { schedule(); setTimeout(schedule, 450); };
   update();
 }
 
 // Offen: Dropdown sichtbar (Webflow-Interaction) oder Mobile-Menü offen.
 // Setzt data-nav-open auf [data-nav] und – für Seiten-Abdunklung ([data-nav-dim]) –
 // data-nav-dropdown-open bzw. data-nav-menu-open auf <html>.
-function initNavOpen(nav) {
+function initNavOpen(nav, onChange) {
   const dropdowns = Array.from(nav.querySelectorAll("[data-nav-dropdown]"));
   const menuBtn = nav.querySelector(".w-nav-button");
+  const bar = nav.querySelector("[data-nav-bar]") || nav;
   const root = document.documentElement;
+  let wasMenuOpen = false;
+
+  // Höhe der Leiste als CSS-Variable (Mobile-Menü = 100svh minus Leiste)
+  const setBarH = () => nav.style.setProperty("--nav-bar-h", bar.offsetHeight + "px");
+  setBarH();
+  window.addEventListener("resize", setBarH);
 
   function syncOpen() {
     const dropdownOpen = dropdowns.some((d) => getComputedStyle(d).display !== "none");
@@ -106,6 +122,14 @@ function initNavOpen(nav) {
     nav.toggleAttribute("data-nav-open", dropdownOpen || menuOpen);
     root.toggleAttribute("data-nav-dropdown-open", dropdownOpen);
     root.toggleAttribute("data-nav-menu-open", menuOpen);
+    if (menuOpen !== wasMenuOpen) {
+      wasMenuOpen = menuOpen;
+      // Seite hinter dem offenen Menü nicht mitscrollen (auch mit Lenis)
+      const lenis = window.lenis || window.__lenis;
+      if (menuOpen) { setBarH(); if (lenis && lenis.stop) lenis.stop(); }
+      else if (lenis && lenis.start) lenis.start();
+      if (onChange) onChange();
+    }
   }
 
   const mo = new MutationObserver(syncOpen);
