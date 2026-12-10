@@ -16,10 +16,10 @@ Diese Single Source of Truth wird per jsDelivr in jedes Projekt geladen. Jedes P
 
 ```html
 <!-- Head -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/doubleplaystudio/baseline@1.7.1/dist/baseline.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/doubleplaystudio/baseline@1.8.0/dist/baseline.min.css">
 
 <!-- Footer, nach allen Libraries -->
-<script src="https://cdn.jsdelivr.net/gh/doubleplaystudio/baseline@1.7.1/dist/baseline.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/doubleplaystudio/baseline@1.8.0/dist/baseline.min.js"></script>
 ```
 
 > **Immer eine feste Version angeben** (`@1.0.0`), niemals `@latest` oder `@main`. Sonst kann ein Update für Projekt C unbemerkt Projekt A verändern.
@@ -66,7 +66,7 @@ Ohne Preloader auf der Seite verhält sich `trigger="preloader"` wie `load`.
 |---|---|---|
 | Nav Underline | `underline` auf `.nav-link-txt` / `.nav-link-txt-transparent` | `nav-underline.js` |
 | Footer Underline | `underline` auf `.footer-link` | `footer-underline.js` |
-| Nav Theme | `data-nav`, `data-nav-bar`, `data-nav-fg`, `data-nav-dropdown`, `data-nav-transparent`, `data-nav-bg="#ffffff"`, `data-nav-dim` | `nav-theme.js` |
+| Nav Theme | `data-nav`, `data-nav-bar`, `data-nav-fg`, `data-nav-dropdown`, `data-nav-transparent`, `data-nav-dark`, `data-nav-bg="#ffffff"`, `data-nav-dim` | `nav-theme.js` |
 | Counter | `counter="true"`, `data-count`, `counter-delay`, `counter-trigger="load"`, `counter-tip="true"` | `counter.js` |
 | Stroke | `animate-stroke` | `stroke.js` |
 | Tab Checkbox | Checkbox in `.tab-item` | `tab-checkbox.js` |
@@ -86,6 +86,8 @@ Ohne Preloader auf der Seite verhält sich `trigger="preloader"` wie `load`.
 **Mobile-Menü (unter 992 px):** immer bildschirmhoch (`100dvh`, Fallback `100svh`) (minus Leiste, über `--nav-bar-h`), scrollt bei langen Menüs in sich, die Seite dahinter bleibt stehen (auch mit Lenis). Nach dem Schließen misst die Nav ihren Zustand neu, z. B. transparent über der Hero. `<html>` trägt `data-nav-menu-open`, solange das Menü offen ist – gut für eigene Einblend-Animationen der Menüpunkte.
 
 **Seite abdunkeln bei offenem Dropdown:** leeren Div mit `data-nav-dim` als **erstes Kind** von `[data-nav]` anlegen. Er liegt unter der Leiste und über der Seite und blendet ein, solange ein `data-nav-dropdown` offen ist. `data-nav-dim="menu"` dunkelt zusätzlich beim Mobile-Menü ab. Stärke/Farbe: `--nav-dim-color` (Default `rgba(0,0,0,.4)`). Im Designer darf der Div Höhe 0 haben, live wird er trotzdem bildschirmfüllend. Für eigene Effekte setzt Baseline außerdem `data-nav-dropdown-open` / `data-nav-menu-open` auf `<html>`.
+
+**Schwarze Nav:** `data-nav-dark` auf einer Section macht die Leiste schwarz und Text und Icons hell, solange die Section dahinter liegt (wie `data-nav-transparent`, nur mit Hintergrund). Eigene Farbe: `data-nav-dark="#111"`, oder global per `--nav-dark-bg` / `--nav-dark-fg`. Ist ein Dropdown oder das Mobile-Menü offen, fällt die Nav auf ihren Default zurück.
 
 **Nav-Farbe je Section:** `data-nav-bg="#ffffff"` auf einer Section färbt die Leiste (`data-nav-bar`), das Dropdown-Panel (`data-nav-dropdown`) und das offene Mobile-Menü, solange die Section dahinter liegt. Sections ohne Attribut behalten die Farbe aus Webflow, `data-nav-transparent` hat Vorrang. Die Nav bekommt dabei `--nav-bar-bg` und `data-nav-bg-active`. Damit lassen sich z. B. Buttons in der Nav projektweise anpassen: `[data-nav][data-nav-bg-active] .button { background: #f1f1f1; }`
 

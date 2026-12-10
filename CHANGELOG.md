@@ -11,6 +11,13 @@ Zum Zurückrollen in Webflow einfach die vorherige Versionsnummer in Head und Fo
 
 ---
 
+## [1.8.0] – 2026-12-10
+
+### Neu
+- Nav Theme: `data-nav-dark` auf einer Section macht die Nav schwarz, solange die Section dahinter liegt. Text und Icons werden hell wie bei `data-nav-transparent`. Eigene Farbe per `data-nav-dark="#111"` oder `--nav-dark-bg` / `--nav-dark-fg`. Reihenfolge: transparent vor dark vor `data-nav-bg`.
+
+---
+
 ## [1.7.1] – 2026-12-04
 
 ### Fix

@@ -18,6 +18,12 @@
                               sind ausgenommen)
      data-nav-dropdown      → Dropdown-Panel (sichtbar = offen)
      data-nav-transparent   → Section hinter transparenter Nav (Hero)
+     data-nav-dark          → Section, hinter der die Nav schwarz wird:
+                              Leiste schwarz, Text und Icons hell
+                              (wie transparent, nur mit Hintergrund).
+                              Optional eigene Farbe: data-nav-dark="#111"
+                              data-nav-transparent hat Vorrang,
+                              data-nav-dark vor data-nav-bg.
      data-nav-bg="#ffffff"  → Section, hinter der die Leiste diese Farbe
                               bekommt (z. B. Wechsel #fbfbfb ↔ #ffffff).
                               Ohne Attribut gilt die Farbe aus Webflow.
@@ -30,6 +36,8 @@
 
    Farben anpassen (CSS-Variablen, z. B. im Projekt-CSS):
      --nav-transparent-fg   Textfarbe über der Hero (Default #fff)
+     --nav-dark-bg          Leistenfarbe bei data-nav-dark (Default #000)
+     --nav-dark-fg          Textfarbe bei data-nav-dark (Default #fff)
 
    Seite abdunkeln, solange ein Dropdown offen ist:
      data-nav-dim           → leerer Div als erstes Kind von [data-nav]
@@ -49,13 +57,15 @@
 export function initNavTheme() {
   const nav = document.querySelector("[data-nav]");
   const zones = Array.from(document.querySelectorAll("[data-nav-transparent]"));
+  const darkZones = Array.from(document.querySelectorAll("[data-nav-dark]"));
   const bgZones = Array.from(document.querySelectorAll("[data-nav-bg]"));
   if (!nav) return;
   let onOpenChange = null;
   initNavOpen(nav, () => onOpenChange && onOpenChange());
-  if (!zones.length && !bgZones.length) return;
+  if (!zones.length && !darkZones.length && !bgZones.length) return;
   const bar = nav.querySelector("[data-nav-bar]") || nav;
   let currentBg = null;
+  let currentDark = null;
 
   // Transparent, solange eine markierte Section unter die Unterkante der Nav reicht
   let frame = null;
@@ -65,12 +75,23 @@ export function initNavTheme() {
     // wäre falsch – Zustand halten und nach dem Schließen neu berechnen
     if (document.documentElement.hasAttribute("data-nav-menu-open")) return;
     const navBottom = nav.getBoundingClientRect().bottom;
-    const behind = zones.some((z) => {
+    const isBehind = (z) => {
       const r = z.getBoundingClientRect();
       return r.top < navBottom && r.bottom > navBottom;
-    });
-    if (behind) nav.setAttribute("data-nav-theme", "transparent");
+    };
+    const transparent = zones.some(isBehind);
+    const dark = transparent ? null : darkZones.find(isBehind);
+    if (transparent) nav.setAttribute("data-nav-theme", "transparent");
+    else if (dark) nav.setAttribute("data-nav-theme", "dark");
     else nav.removeAttribute("data-nav-theme");
+
+    // Eigene Farbe für die schwarze Version (data-nav-dark="#111")
+    const darkColor = (dark && dark.getAttribute("data-nav-dark")) || null;
+    if (darkColor !== currentDark) {
+      currentDark = darkColor;
+      if (darkColor) nav.style.setProperty("--nav-dark-bg", darkColor);
+      else nav.style.removeProperty("--nav-dark-bg");
+    }
 
     // Leistenfarbe: Section, die hinter der Mitte der Leiste liegt
     if (bgZones.length) {

@@ -1,5 +1,6 @@
 /* =====================================================
-   Nav Theme – transparente Navigation über Hero/Video
+   Nav Theme – transparente Navigation über Hero/Video,
+   schwarze Navigation über dunklen Sections (data-nav-dark)
    JS: modules/nav-theme.js (Attribute und Ablauf dort)
 
    Übergänge asymmetrisch:
@@ -12,6 +13,16 @@
 
 [data-nav] {
   --nav-transparent-fg: #fff;
+}
+
+/* Schwarze Version (data-nav-dark): Farben hier, damit ein Wert aus
+   data-nav-dark="#111" (inline auf [data-nav]) Vorrang hat */
+[data-nav][data-nav-theme="dark"] {
+  --nav-theme-bg: var(--nav-dark-bg, #000);
+  --nav-theme-fg: var(--nav-dark-fg, #fff);
+}
+[data-nav][data-nav-theme="transparent"] {
+  --nav-theme-fg: var(--nav-transparent-fg);
 }
 
 /* Default: weiche Blende zurück (aus der Hero heraus) */
@@ -48,14 +59,19 @@
   background-color: transparent;
 }
 
-/* Text hell (Dropdown-Inhalt ausgenommen) */
-[data-nav][data-nav-theme="transparent"]:not([data-nav-open]) [data-nav-fg] *:not([data-nav-dropdown], [data-nav-dropdown] *) {
-  color: var(--nav-transparent-fg);
+/* Leiste schwarz (data-nav-dark) */
+[data-nav][data-nav-theme="dark"]:not([data-nav-open]) [data-nav-bar] {
+  background-color: var(--nav-theme-bg);
+}
+
+/* Text hell (transparent und dark, Dropdown-Inhalt ausgenommen) */
+[data-nav][data-nav-theme]:not([data-nav-open]) [data-nav-fg] *:not([data-nav-dropdown], [data-nav-dropdown] *) {
+  color: var(--nav-theme-fg);
 }
 
 /* Icons hell (Logo, Chevron, Lottie), Dropdown ausgenommen */
-[data-nav][data-nav-theme="transparent"]:not([data-nav-open]) [data-nav-fg] img:not([data-nav-dropdown] *),
-[data-nav][data-nav-theme="transparent"]:not([data-nav-open]) [data-nav-fg] svg:not([data-nav-dropdown] *) {
+[data-nav][data-nav-theme]:not([data-nav-open]) [data-nav-fg] img:not([data-nav-dropdown] *),
+[data-nav][data-nav-theme]:not([data-nav-open]) [data-nav-fg] svg:not([data-nav-dropdown] *) {
   filter: brightness(0) invert(1);
 }
 
