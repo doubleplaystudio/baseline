@@ -11,6 +11,13 @@ Zum Zurückrollen in Webflow einfach die vorherige Versionsnummer in Head und Fo
 
 ---
 
+## [1.9.1] – 2026-12-14
+
+### Fix
+- Reveal mit `trigger="preloader"` blieb nach einem Re-Split (Font-Load, Resize, Fit Text) mitten in der Animation stehen: SplitText übernimmt den Fortschritt auf die neue, pausierte Timeline, die dann nie gestartet wurde. Die Animation läuft jetzt an dieser Stelle weiter.
+
+---
+
 ## [1.9.0] – 2026-12-14
 
 ### Neu

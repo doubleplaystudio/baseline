@@ -73,9 +73,14 @@ export function initReveal() {
 
     if (trigger === "preloader") {
       const tl = gsap.timeline({ delay, paused: true });
-      // Nur starten, wenn noch nicht gelaufen (auch nach Re-Split durch Resize)
+      // Starten bzw. fortsetzen, solange nicht fertig.
+      // Nach einem Re-Split (Resize, Font-Load, Fit Text) übernimmt SplitText
+      // den bisherigen Fortschritt auf die neue, pausierte Timeline –
+      // die muss dann an dieser Stelle weiterlaufen, nicht bei 0 hängen bleiben.
       const start = () => {
-        if (tl.progress() === 0) tl.restart(true); // true = Delay behalten
+        const p = tl.progress();
+        if (p === 0) tl.restart(true); // true = Delay behalten
+        else if (p < 1) tl.play();
       };
       preloaderLeaving.then(start);
       setTimeout(start, preloaderTimeout);
