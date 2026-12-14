@@ -1,0 +1,8 @@
+/* ----------------------------------------
+   Fit Text
+   Text bleibt einzeilig, die Größe setzt JS.
+   JS: modules/fit-text.js
+---------------------------------------- */
+[data-fit-text] {
+  white-space: nowrap;
+}

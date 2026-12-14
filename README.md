@@ -76,6 +76,7 @@ Ohne Preloader auf der Seite verhält sich `trigger="preloader"` wie `load`.
 | Flickity | `data-flickity-type="cards"`, `data-flickity-list`, `-item`, `-control`, `-dot`, `-desktop-cols` | `flickity.js` |
 | Jahr | `id="year"` | `footer-year.js` |
 | Modal | `data-modal-target`, `data-modal-name`, `data-modal-group-status`, `data-modal-close` | `modal.js` |
+| Fit Text | `data-fit-text`, optional `data-fit-min`, `data-fit-max` (px) | `fit-text.js` |
 | Preloader | `data-load-wrap`, `-container`, `-bg`, `-progress`, `-logo`, `-text`, `-reset`, `-mode="custom"`, `-timeout` | `preloader.js` |
 | Copy Email | `.copy-email-button`, `data-copy-email`, `data-copy-email-element` | `copy-email.js` |
 | Page Transition | `.page-transition`, optional `data-no-transition` auf Links | `page-transition.js` |

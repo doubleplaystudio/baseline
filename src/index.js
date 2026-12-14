@@ -33,6 +33,7 @@ import { initSwiperSlider } from "./modules/swiper.js";
 import { initFlickitySlider } from "./modules/flickity.js";
 import { initFooterYear } from "./modules/footer-year.js";
 import { initModalBasic } from "./modules/modal.js";
+import { initFitText } from "./modules/fit-text.js";
 import { initLogoRevealLoader } from "./modules/preloader.js";
 import { initReveal } from "./modules/reveal.js";
 import { initCopyEmailClipboard } from "./modules/copy-email.js";
@@ -93,6 +94,7 @@ const modules = [
   initFlickitySlider,
   initFooterYear,
   initModalBasic,
+  initFitText,          // vor initReveal: split-letter splittet in der finalen Größe
   initLogoRevealLoader, // vor initReveal: sendet das Preloader-Signal
   initReveal,
   initCopyEmailClipboard,

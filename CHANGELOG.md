@@ -11,6 +11,13 @@ Zum Zurückrollen in Webflow einfach die vorherige Versionsnummer in Head und Fo
 
 ---
 
+## [1.9.0] – 2026-12-14
+
+### Neu
+- Fit Text: `data-fit-text` auf einer Headline lässt den Text einzeilig über die volle Breite des Elternelements laufen (ohne dessen Padding). Misst den Text selbst, funktioniert mit jedem Font und mit CMS-Text, rechnet bei Größenänderung und nach dem Font-Load neu. Optional `data-fit-min` / `data-fit-max` in px. Läuft vor dem Reveal, kombinierbar mit `split-letter`.
+
+---
+
 ## [1.8.0] – 2026-12-10
 
 ### Neu
