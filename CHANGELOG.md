@@ -11,6 +11,14 @@ Zum Zurückrollen in Webflow einfach die vorherige Versionsnummer in Head und Fo
 
 ---
 
+## [1.11.0] – 2026-12-16
+
+### Neu
+- Nav Theme: Im Dark Mode (`data-nav-dark`) bleibt die Nav auch geöffnet dunkel – Leiste, Dropdown-Panel und Mobile-Menü in der Dark-Farbe, Text und Icons darin hell. Vorher fiel sie beim Öffnen auf den hellen Default zurück. Transparent verhält sich unverändert.
+- Nav Theme: `data-nav-keep` nimmt ein Element (z. B. einen Button mit eigenen Farben) samt Inhalt von der automatischen Text- und Icon-Färbung aus.
+
+---
+
 ## [1.10.0] – 2026-12-16
 
 ### Neu

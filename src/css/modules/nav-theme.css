@@ -64,14 +64,34 @@
   background-color: var(--nav-theme-bg);
 }
 
-/* Text hell (transparent und dark, Dropdown-Inhalt ausgenommen) */
-[data-nav][data-nav-theme]:not([data-nav-open]) [data-nav-fg] *:not([data-nav-dropdown], [data-nav-dropdown] *) {
+/* Text hell (transparent und dark, Dropdown-Inhalt ausgenommen).
+   data-nav-keep auf einem Element (z. B. Button) nimmt es samt Inhalt aus. */
+[data-nav][data-nav-theme]:not([data-nav-open]) [data-nav-fg] *:not([data-nav-dropdown], [data-nav-dropdown] *, [data-nav-keep], [data-nav-keep] *) {
   color: var(--nav-theme-fg);
 }
 
 /* Icons hell (Logo, Chevron, Lottie), Dropdown ausgenommen */
-[data-nav][data-nav-theme]:not([data-nav-open]) [data-nav-fg] img:not([data-nav-dropdown] *),
-[data-nav][data-nav-theme]:not([data-nav-open]) [data-nav-fg] svg:not([data-nav-dropdown] *) {
+[data-nav][data-nav-theme]:not([data-nav-open]) [data-nav-fg] img:not([data-nav-dropdown] *, [data-nav-keep], [data-nav-keep] *),
+[data-nav][data-nav-theme]:not([data-nav-open]) [data-nav-fg] svg:not([data-nav-dropdown] *, [data-nav-keep], [data-nav-keep] *) {
+  filter: brightness(0) invert(1);
+}
+
+/* Dark bleibt auch geöffnet dunkel: Leiste, Dropdown-Panel und Mobile-Menü
+   in der Dark-Farbe, Text und Icons darin hell (Desktop und Mobile).
+   Transparent fällt beim Öffnen weiter auf den Default zurück. */
+[data-nav][data-nav-theme="dark"][data-nav-open] [data-nav-bar],
+[data-nav][data-nav-theme="dark"] [data-nav-dropdown],
+[data-nav][data-nav-theme="dark"] .w-nav-overlay .w-nav-menu {
+  background-color: var(--nav-theme-bg);
+}
+[data-nav][data-nav-theme="dark"][data-nav-open] [data-nav-fg] *:not([data-nav-keep], [data-nav-keep] *),
+[data-nav][data-nav-theme="dark"] [data-nav-dropdown] *:not([data-nav-keep], [data-nav-keep] *),
+[data-nav][data-nav-theme="dark"] .w-nav-overlay *:not([data-nav-keep], [data-nav-keep] *) {
+  color: var(--nav-theme-fg);
+}
+[data-nav][data-nav-theme="dark"][data-nav-open] [data-nav-fg] :is(img, svg):not([data-nav-keep], [data-nav-keep] *),
+[data-nav][data-nav-theme="dark"] [data-nav-dropdown] :is(img, svg):not([data-nav-keep], [data-nav-keep] *),
+[data-nav][data-nav-theme="dark"] .w-nav-overlay :is(img, svg):not([data-nav-keep], [data-nav-keep] *) {
   filter: brightness(0) invert(1);
 }
 
