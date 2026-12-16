@@ -11,6 +11,15 @@ Zum Zurückrollen in Webflow einfach die vorherige Versionsnummer in Head und Fo
 
 ---
 
+## [1.11.1] – 2026-12-16
+
+### Fix
+- Nav Theme Dark (geöffnet): Fotos im Dropdown/Mobile-Menü bleiben unverändert – hell werden nur noch SVG-Grafiken (inline oder als `.svg`-Datei, z. B. Pfeil-Icons).
+- Rahmen im Dropdown/Mobile-Menü werden im Dark Mode hell (z. B. Kreis um einen Pfeil-Button). Eigene Farbe per `--nav-dark-border`.
+- Buttons (`.button`, `.w-button`) behalten in allen Nav-Zuständen ihre eigenen Farben und werden nicht mehr eingefärbt oder invertiert.
+
+---
+
 ## [1.11.0] – 2026-12-16
 
 ### Neu
