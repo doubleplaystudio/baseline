@@ -11,6 +11,15 @@ Zum Zurückrollen in Webflow einfach die vorherige Versionsnummer in Head und Fo
 
 ---
 
+## [1.10.0] – 2026-12-16
+
+### Neu
+- Nav Stagger: `data-nav-stagger` auf der Liste der Menüpunkte lässt die Punkte beim Öffnen des Mobile-Menüs (unter 992 px) nacheinander mit Blur einblenden. Nur CSS, läuft mit dem Nav Theme und mit der normalen Webflow Navbar. Timing per `--nav-stagger-start` / `-step` / `-duration`.
+- Module abschalten: `data-skip="reveal, counter"` auf dem Script-Tag schaltet einzelne Baseline-Module ab, z. B. wenn ein Projekt eigene Varianten mit denselben Attributen mitbringt.
+- Preloader-Signal nach außen: `window.Baseline.preloaderLeaving` (Promise) und das Event `baseline:preloader-leaving` auf `document`.
+
+---
+
 ## [1.9.1] – 2026-12-14
 
 ### Fix

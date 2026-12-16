@@ -18,7 +18,7 @@
 
 import { onReady, run } from "./core/utils.js";
 import { REVEAL_SELECTOR } from "./core/constants.js";
-import { signalPreloaderLeaving } from "./core/signals.js";
+import { preloaderLeaving, signalPreloaderLeaving } from "./core/signals.js";
 
 import { initLenis } from "./modules/lenis.js";
 import { initNavUnderline } from "./modules/nav-underline.js";
@@ -43,14 +43,21 @@ import { initBouncyContentTabs } from "./modules/bouncy-tabs.js";
 import { initAccordion } from "./modules/accordion.js";
 
 
+// Muss beim Laden gelesen werden, später ist document.currentScript null
+const currentScript = document.currentScript;
+
 /* -----------------------------------------------------
    0. Öffentliche API (window.Baseline)
    Für Projekt-Code, der nach Baseline geladen wird.
-     preloaderDone()  → startet alles mit trigger="preloader"
-                        (eigener Loader, data-load-mode="custom")
+     preloaderDone()    → startet alles mit trigger="preloader"
+                          (eigener Loader, data-load-mode="custom")
+     preloaderLeaving   → Promise, löst auf, sobald der Preloader
+                          rausfährt (zusätzlich Event
+                          "baseline:preloader-leaving" auf document)
 ----------------------------------------------------- */
 window.Baseline = Object.assign(window.Baseline || {}, {
   preloaderDone: signalPreloaderLeaving,
+  preloaderLeaving,
 });
 
 
@@ -82,29 +89,42 @@ function setup() {
    Module, die ein Projekt nicht braucht, einfach auskommentieren.
 ----------------------------------------------------- */
 const modules = [
-  initNavUnderline,
-  initNavTheme,
-  initFooterUnderline,
-  initCounter,
-  initStroke,
-  initTabCheckbox,
-  initAdvancedFormValidation,
-  initDynamicCurrentTime,
-  initSwiperSlider,
-  initFlickitySlider,
-  initFooterYear,
-  initModalBasic,
-  initFitText,          // vor initReveal: split-letter splittet in der finalen Größe
-  initLogoRevealLoader, // vor initReveal: sendet das Preloader-Signal
-  initReveal,
-  initCopyEmailClipboard,
-  initPageTransition,
-  initDraggableMarquee,
-  initBouncyContentTabs,
-  initAccordion,
+  ["nav-underline",    initNavUnderline],
+  ["nav-theme",        initNavTheme],
+  ["footer-underline", initFooterUnderline],
+  ["counter",          initCounter],
+  ["stroke",           initStroke],
+  ["tab-checkbox",     initTabCheckbox],
+  ["forms",            initAdvancedFormValidation],
+  ["current-time",     initDynamicCurrentTime],
+  ["swiper",           initSwiperSlider],
+  ["flickity",         initFlickitySlider],
+  ["footer-year",      initFooterYear],
+  ["modal",            initModalBasic],
+  ["fit-text",         initFitText],          // vor reveal: split-letter splittet in der finalen Größe
+  ["preloader",        initLogoRevealLoader], // vor reveal: sendet das Preloader-Signal
+  ["reveal",           initReveal],
+  ["copy-email",       initCopyEmailClipboard],
+  ["page-transition",  initPageTransition],
+  ["marquee",          initDraggableMarquee],
+  ["bouncy-tabs",      initBouncyContentTabs],
+  ["accordion",        initAccordion],
 ];
 
+/* Module pro Projekt abschalten, z. B. wenn das Projekt eine eigene
+   Variante mit denselben Attributen mitbringt:
+   <script src=".../baseline.min.js" data-skip="reveal, counter"></script>
+   Namen: siehe Liste oben, plus "lenis". */
+const skip = new Set(
+  ((currentScript && currentScript.getAttribute("data-skip")) || "")
+    .split(",")
+    .map((name) => name.trim())
+    .filter(Boolean)
+);
+
 if (setup()) {
-  run(initLenis); // sofort, nicht erst bei DOM-Ready
-  onReady(() => modules.forEach(run));
+  if (!skip.has("lenis")) run(initLenis); // sofort, nicht erst bei DOM-Ready
+  onReady(() => modules.forEach(([name, fn]) => {
+    if (!skip.has(name)) run(fn);
+  }));
 }

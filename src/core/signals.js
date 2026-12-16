@@ -9,6 +9,8 @@
      - Genutzt von:  modules/reveal.js (trigger="preloader")
      Gibt es auf der Seite keinen Preloader, löst reveal.js
      das Signal selbst sofort aus.
+     Nach außen: window.Baseline.preloaderLeaving (Promise) und
+     das Event "baseline:preloader-leaving" auf document.
    ===================================================== */
 
 let resolveLeaving;
@@ -17,6 +19,12 @@ export const preloaderLeaving = new Promise((resolve) => {
   resolveLeaving = resolve;
 });
 
+let signalled = false;
+
 export function signalPreloaderLeaving() {
   resolveLeaving();
+  if (signalled) return;
+  signalled = true;
+  // Für Projekt-Code ohne Zugriff auf das Promise
+  document.dispatchEvent(new Event("baseline:preloader-leaving"));
 }

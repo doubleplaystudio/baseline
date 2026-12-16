@@ -16,10 +16,16 @@ Diese Single Source of Truth wird per jsDelivr in jedes Projekt geladen. Jedes P
 
 ```html
 <!-- Head -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/doubleplaystudio/baseline@1.8.0/dist/baseline.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/doubleplaystudio/baseline@1.10.0/dist/baseline.min.css">
 
 <!-- Footer, nach allen Libraries -->
-<script src="https://cdn.jsdelivr.net/gh/doubleplaystudio/baseline@1.8.0/dist/baseline.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/doubleplaystudio/baseline@1.10.0/dist/baseline.min.js"></script>
+```
+
+**Module abschalten:** Bringt ein Projekt eine eigene Variante mit denselben Attributen mit (z. B. einen eigenen Counter), schaltet `data-skip` auf dem Script-Tag die Baseline-Module ab. Namen wie in der `modules`-Liste in `src/index.js`, plus `lenis`:
+
+```html
+<script src="https://cdn.jsdelivr.net/gh/doubleplaystudio/baseline@1.10.0/dist/baseline.min.js" data-skip="reveal, counter"></script>
 ```
 
 > **Immer eine feste Version angeben** (`@1.0.0`), niemals `@latest` oder `@main`. Sonst kann ein Update für Projekt C unbemerkt Projekt A verändern.
@@ -47,6 +53,8 @@ Diese Single Source of Truth wird per jsDelivr in jedes Projekt geladen. Jedes P
 | `trigger="preloader"` | sobald der Preloader rausfährt | Hero auf der Homepage |
 
 Ohne Preloader auf der Seite verhält sich `trigger="preloader"` wie `load`.
+
+Projekt-Code, der auf den Preloader warten muss: `window.Baseline.preloaderLeaving` (Promise) oder das Event `baseline:preloader-leaving` auf `document`.
 
 **Eigener Loader statt Baseline-Animation** (z. B. Lottie): `data-load-mode="custom"` auf `[data-load-wrap]` setzen. Baseline spielt dann nichts ab, der Projekt-Code ruft `window.Baseline.preloaderDone()` auf, sobald der Loader rausfährt. Dauert der Loader länger als 8 s, zusätzlich `data-load-timeout="12000"` (ms) setzen.
 
@@ -83,8 +91,11 @@ Ohne Preloader auf der Seite verhält sich `trigger="preloader"` wie `load`.
 | Marquee | `data-draggable-marquee-init`, `-collection`, `-list`, `data-duration`, `data-direction` | `marquee.js` |
 | Bouncy Tabs | `data-bouncy-tabs-init`, `-nav`, `-button`, `-indicator`, `-panel`, `-auto` … | `bouncy-tabs.js` |
 | Accordion | `data-accordion` (`="single"`), `data-accordion-item`, `-trigger`, `-content` | `accordion.js` |
+| Nav Stagger | `data-nav-stagger` auf der Liste der Menüpunkte | nur CSS: `css/modules/nav-stagger.css` |
 
 **Mobile-Menü (unter 992 px):** immer bildschirmhoch (`100dvh`, Fallback `100svh`) (minus Leiste, über `--nav-bar-h`), scrollt bei langen Menüs in sich, die Seite dahinter bleibt stehen (auch mit Lenis). Nach dem Schließen misst die Nav ihren Zustand neu, z. B. transparent über der Hero. `<html>` trägt `data-nav-menu-open`, solange das Menü offen ist – gut für eigene Einblend-Animationen der Menüpunkte.
+
+**Menüpunkte nacheinander einblenden:** `data-nav-stagger` auf die Liste der Menüpunkte setzen (z. B. `.nav-items-list`). Unter 992 px blenden die direkten Kinder beim Öffnen weich mit Blur nacheinander ein. Funktioniert mit dem Baseline Nav Theme und mit der normalen Webflow Navbar (die setzt `data-nav-menu-open` auf `.w-nav-menu`). Timing per `--nav-stagger-start`, `--nav-stagger-step`, `--nav-stagger-duration`.
 
 **Seite abdunkeln bei offenem Dropdown:** leeren Div mit `data-nav-dim` als **erstes Kind** von `[data-nav]` anlegen. Er liegt unter der Leiste und über der Seite und blendet ein, solange ein `data-nav-dropdown` offen ist. `data-nav-dim="menu"` dunkelt zusätzlich beim Mobile-Menü ab. Stärke/Farbe: `--nav-dim-color` (Default `rgba(0,0,0,.4)`). Im Designer darf der Div Höhe 0 haben, live wird er trotzdem bildschirmfüllend. Für eigene Effekte setzt Baseline außerdem `data-nav-dropdown-open` / `data-nav-menu-open` auf `<html>`.
 
