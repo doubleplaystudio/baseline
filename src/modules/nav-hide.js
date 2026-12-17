@@ -1,13 +1,22 @@
 /* =====================================================
-   Nav Hide – Navigation beim Runterscrollen ausblenden,
-   beim Hochscrollen wieder einblenden
+   Nav Hide – Navigation nach oben aus dem Viewport schieben
 
-   Die Nav schiebt sich nach oben aus dem Viewport, sobald man
-   nach unten scrollt, und kommt zurück, sobald man nach oben
-   scrollt. Ganz oben auf der Seite ist sie immer sichtbar.
+   Zwei Arten, einzeln oder kombiniert:
 
-   Attribute (auf dem Nav-Wrapper, z. B. [data-nav]):
-     data-nav-hide                 → Modul aktiv
+   1. In bestimmten Sections (Zonen)
+      Solange eine Section mit [data-nav-hide-zone] hinter der Nav
+      liegt, ist die Nav ausgeblendet; danach kommt sie zurück.
+        data-nav-hide         → auf dem Nav-Wrapper (Modul aktiv)
+        data-nav-hide-zone    → auf jeder Section, in der die Nav
+                                verschwinden soll
+      Gibt es Zonen auf der Seite, gilt nur dieses Verhalten.
+
+   2. Nach Scrollrichtung (Seiten ohne Zonen)
+      Runterscrollen → Nav raus, Hochscrollen → Nav rein.
+      Ganz oben auf der Seite ist sie immer sichtbar.
+      Beides kombinieren: data-nav-hide="scroll" auf dem Nav-Wrapper.
+
+   Optionen (auf dem Nav-Wrapper, nur für die Scrollrichtung):
      data-nav-hide-offset="120"    → optional: erst ab so vielen px
                                      Scrollweg ausblenden
                                      (Default: 1,5 × Höhe der Nav)
@@ -30,6 +39,8 @@
 export function initNavHide() {
   const nav = document.querySelector("[data-nav-hide]");
   if (!nav) return;
+  const zones = Array.from(document.querySelectorAll("[data-nav-hide-zone]"));
+  const byScroll = !zones.length || nav.getAttribute("data-nav-hide") === "scroll";
 
   const num = (name, fallback) => {
     const v = parseFloat(nav.getAttribute(name));
@@ -39,6 +50,7 @@ export function initNavHide() {
   const offset = () => num("data-nav-hide-offset", nav.offsetHeight * 1.5);
 
   let hidden = false;
+  let scrollHidden = false;
   let lastY = 0;
   let anchorY = 0;          // Position, an der die aktuelle Scrollrichtung begann
   let dir = 0;
@@ -55,16 +67,28 @@ export function initNavHide() {
     nav.toggleAttribute("data-nav-hidden", h);
   };
 
+  // Zone liegt hinter der Nav: Unterkante der Nav (Layout-Höhe, nicht die
+  // verschobene Position) liegt innerhalb der Section
+  const inZone = () => {
+    const line = nav.offsetHeight;
+    return zones.some((z) => {
+      const r = z.getBoundingClientRect();
+      return r.top < line && r.bottom > line;
+    });
+  };
+
   function update() {
     frame = null;
     const y = Math.max(0, pendingY);
-    if (isOpen() || y <= offset()) {
-      set(false);
-    } else {
-      const d = y > lastY ? 1 : y < lastY ? -1 : 0;
-      if (d && d !== dir) { dir = d; anchorY = lastY; }
-      if (Math.abs(y - anchorY) >= threshold) set(dir > 0);
+    if (byScroll) {
+      if (y <= offset()) scrollHidden = false;
+      else {
+        const d = y > lastY ? 1 : y < lastY ? -1 : 0;
+        if (d && d !== dir) { dir = d; anchorY = lastY; }
+        if (Math.abs(y - anchorY) >= threshold) scrollHidden = dir > 0;
+      }
     }
+    set(!isOpen() && ((zones.length && inZone()) || (byScroll && scrollHidden)));
     lastY = y;
   }
 
@@ -86,8 +110,10 @@ export function initNavHide() {
     }
   }, { capture: true, passive: true });
 
+  window.addEventListener("resize", () => schedule(pendingY), { passive: true });
+
   // Tastatur: Fokus in der Nav holt sie zurück
-  nav.addEventListener("focusin", () => set(false));
+  nav.addEventListener("focusin", () => { scrollHidden = false; set(false); });
 
   // Öffnet sich Dropdown/Menü, sofort einblenden
   const mo = new MutationObserver(() => { if (isOpen()) set(false); });

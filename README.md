@@ -92,7 +92,7 @@ Projekt-Code, der auf den Preloader warten muss: `window.Baseline.preloaderLeavi
 | Bouncy Tabs | `data-bouncy-tabs-init`, `-nav`, `-button`, `-indicator`, `-panel`, `-auto` … | `bouncy-tabs.js` |
 | Accordion | `data-accordion` (`="single"`), `data-accordion-item`, `-trigger`, `-content` | `accordion.js` |
 | Nav Stagger | `data-nav-stagger` auf der Liste der Menüpunkte | nur CSS: `css/modules/nav-stagger.css` |
-| Nav Hide | `data-nav-hide`, optional `data-nav-hide-offset`, `data-nav-hide-threshold` | `nav-hide.js` |
+| Nav Hide | `data-nav-hide` (Nav), `data-nav-hide-zone` (Section), optional `data-nav-hide-offset`, `data-nav-hide-threshold` | `nav-hide.js` |
 
 **Mobile-Menü (unter 992 px):** immer bildschirmhoch (`100dvh`, Fallback `100svh`) (minus Leiste, über `--nav-bar-h`), scrollt bei langen Menüs in sich, die Seite dahinter bleibt stehen (auch mit Lenis). Nach dem Schließen misst die Nav ihren Zustand neu, z. B. transparent über der Hero. `<html>` trägt `data-nav-menu-open`, solange das Menü offen ist – gut für eigene Einblend-Animationen der Menüpunkte.
 
@@ -106,7 +106,11 @@ Projekt-Code, der auf den Preloader warten muss: `window.Baseline.preloaderLeavi
 
 **Nav-Farbe je Section:** `data-nav-bg="#ffffff"` auf einer Section färbt die Leiste (`data-nav-bar`), das Dropdown-Panel (`data-nav-dropdown`) und das offene Mobile-Menü, solange die Section dahinter liegt. Sections ohne Attribut behalten die Farbe aus Webflow, `data-nav-transparent` hat Vorrang. Die Nav bekommt dabei `--nav-bar-bg` und `data-nav-bg-active`. Damit lassen sich z. B. Buttons in der Nav projektweise anpassen: `[data-nav][data-nav-bg-active] .button { background: #f1f1f1; }`
 
-**Nav beim Scrollen aus- und einblenden:** `data-nav-hide` auf den Nav-Wrapper (`[data-nav]`) setzen. Beim Runterscrollen schiebt sich die Nav nach oben aus dem Viewport, beim Hochscrollen kommt sie zurück. Ganz oben ist sie immer sichtbar. Optional: `data-nav-hide-offset="120"` (erst ab so vielen px ausblenden, Default 1,5 × Nav-Höhe) und `data-nav-hide-threshold="10"` (px in eine Richtung, bevor sie reagiert). Offenes Dropdown/Mobile-Menü und Tastatur-Fokus halten sie eingeblendet. Tempo: `--nav-hide-duration` (Default `0.5s`), `--nav-hide-ease`. Eigener Code: `window.Baseline.navHide()` / `navShow()`.
+**Nav in bestimmten Sections ausblenden:** `data-nav-hide` auf den Nav-Wrapper (`[data-nav]`) und `data-nav-hide-zone` auf jede Section, in der die Nav verschwinden soll. Solange so eine Section hinter der Nav liegt, schiebt sich die Nav nach oben aus dem Viewport, danach kommt sie zurück.
+
+**Nav nach Scrollrichtung aus- und einblenden:** Gibt es auf der Seite keine `data-nav-hide-zone`, reagiert `data-nav-hide` auf die Scrollrichtung: runter → raus, hoch → rein, ganz oben immer sichtbar. Beides kombinieren: `data-nav-hide="scroll"`. Optional: `data-nav-hide-offset="120"` (erst ab so vielen px, Default 1,5 × Nav-Höhe) und `data-nav-hide-threshold="10"` (px in eine Richtung, bevor sie reagiert).
+
+Offenes Dropdown/Mobile-Menü und Tastatur-Fokus halten die Nav immer eingeblendet. Tempo: `--nav-hide-duration` (Default `0.5s`), `--nav-hide-ease`. Eigener Code: `window.Baseline.navHide()` / `navShow()`.
 
 **Accordion / FAQ:** Öffnen und Schließen bleibt bei der Webflow Interaction (Trigger "Mouse click (tap)", 1. Klick auf, 2. Klick zu, geschlossen = Höhe 0). Baseline ergänzt:
 

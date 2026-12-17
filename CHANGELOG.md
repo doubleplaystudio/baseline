@@ -11,6 +11,15 @@ Zum Zurückrollen in Webflow einfach die vorherige Versionsnummer in Head und Fo
 
 ---
 
+## [1.14.0] – 2026-12-17
+
+### Neu
+- Nav Hide: `data-nav-hide-zone` auf einer Section blendet die Nav aus, solange die Section hinter der Nav liegt (Nav-Wrapper braucht `data-nav-hide`).
+- Gibt es Zonen auf der Seite, gilt nur dieses Verhalten. Mit `data-nav-hide="scroll"` kombiniert mit der Scrollrichtung.
+- Seiten ohne Zonen verhalten sich wie in 1.13.0.
+
+---
+
 ## [1.13.0] – 2026-12-17
 
 ### Neu
