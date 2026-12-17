@@ -27,6 +27,10 @@
 [data-nav][data-nav-theme="transparent"] {
   --nav-theme-fg: var(--nav-color, var(--nav-transparent-fg));
 }
+/* Transparent mit ="dark": geöffnet dieselbe Fläche wie data-nav-dark */
+[data-nav][data-nav-theme="transparent"][data-nav-open-dark] {
+  --nav-theme-bg: var(--nav-dark-bg, #000);
+}
 
 /* Default: weiche Blende zurück (aus der Hero heraus) */
 [data-nav-bar] {
@@ -82,22 +86,24 @@
 /* Dark bleibt auch geöffnet dunkel: Leiste, Dropdown-Panel und Mobile-Menü
    in der Dark-Farbe, Text, Rahmen und Icons darin hell (Desktop und Mobile).
    Fotos bleiben unverändert – hell werden nur SVG-Grafiken (Icons, Pfeile).
-   Transparent fällt beim Öffnen weiter auf den Default zurück. */
-[data-nav][data-nav-theme="dark"][data-nav-open] [data-nav-bar],
-[data-nav][data-nav-theme="dark"] [data-nav-dropdown],
-[data-nav][data-nav-theme="dark"] .w-nav-overlay .w-nav-menu {
+   Gilt für data-nav-dark und für data-nav-transparent="dark" (das JS setzt
+   dann data-nav-open-dark); normales Transparent fällt beim Öffnen auf den
+   Default zurück. */
+[data-nav][data-nav-open-dark][data-nav-open] [data-nav-bar],
+[data-nav][data-nav-open-dark] [data-nav-dropdown],
+[data-nav][data-nav-open-dark] .w-nav-overlay .w-nav-menu {
   background-color: var(--nav-theme-bg);
 }
-[data-nav][data-nav-theme="dark"][data-nav-open] [data-nav-fg] *:not([data-nav-keep], [data-nav-keep] *, .button, .button *, .w-button, .w-button *),
-[data-nav][data-nav-theme="dark"] [data-nav-dropdown] *:not([data-nav-keep], [data-nav-keep] *, .button, .button *, .w-button, .w-button *),
-[data-nav][data-nav-theme="dark"] .w-nav-overlay *:not([data-nav-keep], [data-nav-keep] *, .button, .button *, .w-button, .w-button *) {
+[data-nav][data-nav-open-dark][data-nav-open] [data-nav-fg] *:not([data-nav-keep], [data-nav-keep] *, .button, .button *, .w-button, .w-button *),
+[data-nav][data-nav-open-dark] [data-nav-dropdown] *:not([data-nav-keep], [data-nav-keep] *, .button, .button *, .w-button, .w-button *),
+[data-nav][data-nav-open-dark] .w-nav-overlay *:not([data-nav-keep], [data-nav-keep] *, .button, .button *, .w-button, .w-button *) {
   color: var(--nav-theme-fg);
   border-color: var(--nav-dark-border, var(--nav-theme-fg));
 }
 /* Leiste geöffnet: Logo/Chevron hell wie geschlossen */
-[data-nav][data-nav-theme="dark"][data-nav-open] [data-nav-bar] :is(img, svg):not([data-nav-dropdown] *, .w-nav-overlay *, [data-nav-keep], [data-nav-keep] *, .button *, .w-button *),
+[data-nav][data-nav-open-dark][data-nav-open] [data-nav-bar] :is(img, svg):not([data-nav-dropdown] *, .w-nav-overlay *, [data-nav-keep], [data-nav-keep] *, .button *, .w-button *),
 /* Dropdown + Mobile-Menü: nur SVG (inline oder als Datei), keine Fotos */
-[data-nav][data-nav-theme="dark"] :is([data-nav-dropdown], .w-nav-overlay) :is(svg, img[src$=".svg" i], img[src*=".svg?" i]):not([data-nav-keep], [data-nav-keep] *, .button *, .w-button *) {
+[data-nav][data-nav-open-dark] :is([data-nav-dropdown], .w-nav-overlay) :is(svg, img[src$=".svg" i], img[src*=".svg?" i]):not([data-nav-keep], [data-nav-keep] *, .button *, .w-button *) {
   filter: var(--nav-icon-filter, brightness(0) invert(1));
 }
 

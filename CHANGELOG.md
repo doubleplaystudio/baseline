@@ -11,6 +11,13 @@ Zum Zurückrollen in Webflow einfach die vorherige Versionsnummer in Head und Fo
 
 ---
 
+## [1.15.0] – 2026-12-17
+
+### Neu
+- Nav Theme: `data-nav-transparent="dark"` auf einer Section – die Nav bleibt darüber transparent, wird aber geöffnet (Dropdown und Mobile-Menü, Desktop und Mobile) dunkel wie bei `data-nav-dark` statt auf den hellen Default zurückzufallen. Ohne Wert verhält sich `data-nav-transparent` wie bisher.
+
+---
+
 ## [1.14.0] – 2026-12-17
 
 ### Neu

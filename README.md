@@ -16,16 +16,16 @@ Diese Single Source of Truth wird per jsDelivr in jedes Projekt geladen. Jedes P
 
 ```html
 <!-- Head -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/doubleplaystudio/baseline@1.12.0/dist/baseline.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/doubleplaystudio/baseline@1.15.0/dist/baseline.min.css">
 
 <!-- Footer, nach allen Libraries -->
-<script src="https://cdn.jsdelivr.net/gh/doubleplaystudio/baseline@1.12.0/dist/baseline.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/doubleplaystudio/baseline@1.15.0/dist/baseline.min.js"></script>
 ```
 
 **Module abschalten:** Bringt ein Projekt eine eigene Variante mit denselben Attributen mit (z. B. einen eigenen Counter), schaltet `data-skip` auf dem Script-Tag die Baseline-Module ab. Namen wie in der `modules`-Liste in `src/index.js`, plus `lenis`:
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/doubleplaystudio/baseline@1.12.0/dist/baseline.min.js" data-skip="reveal, counter"></script>
+<script src="https://cdn.jsdelivr.net/gh/doubleplaystudio/baseline@1.15.0/dist/baseline.min.js" data-skip="reveal, counter"></script>
 ```
 
 > **Immer eine feste Version angeben** (`@1.0.0`), niemals `@latest` oder `@main`. Sonst kann ein Update für Projekt C unbemerkt Projekt A verändern.
@@ -100,7 +100,7 @@ Projekt-Code, der auf den Preloader warten muss: `window.Baseline.preloaderLeavi
 
 **Seite abdunkeln bei offenem Dropdown:** leeren Div mit `data-nav-dim` als **erstes Kind** von `[data-nav]` anlegen. Er liegt unter der Leiste und über der Seite und blendet ein, solange ein `data-nav-dropdown` offen ist. `data-nav-dim="menu"` dunkelt zusätzlich beim Mobile-Menü ab. Stärke/Farbe: `--nav-dim-color` (Default `rgba(0,0,0,.4)`). Im Designer darf der Div Höhe 0 haben, live wird er trotzdem bildschirmfüllend. Für eigene Effekte setzt Baseline außerdem `data-nav-dropdown-open` / `data-nav-menu-open` auf `<html>`.
 
-**Schwarze Nav:** `data-nav-dark` auf einer Section macht die Leiste schwarz und Text und Icons hell, solange die Section dahinter liegt (wie `data-nav-transparent`, nur mit Hintergrund). Eigene Farbe: `data-nav-dark="#111"`, oder global per `--nav-dark-bg` / `--nav-dark-fg`. Geöffnet bleibt sie dunkel: Dropdown-Panel und Mobile-Menü bekommen die Dark-Farbe, Text und Icons darin werden hell. Fotos bleiben dabei unverändert, hell werden nur SVG-Grafiken; Rahmen werden hell (`--nav-dark-border`). Buttons (`.button`, `.w-button`) behalten immer ihre eigenen Farben, weitere Elemente nimmst du mit `data-nav-keep` aus.
+**Schwarze Nav:** `data-nav-dark` auf einer Section macht die Leiste schwarz und Text und Icons hell, solange die Section dahinter liegt (wie `data-nav-transparent`, nur mit Hintergrund). Eigene Farbe: `data-nav-dark="#111"`, oder global per `--nav-dark-bg` / `--nav-dark-fg`. Mit `data-nav-transparent="dark"` auf einer Hero-Section wird die Nav dort beim Öffnen ebenfalls dunkel (geschlossen bleibt sie transparent). Geöffnet bleibt sie dunkel: Dropdown-Panel und Mobile-Menü bekommen die Dark-Farbe, Text und Icons darin werden hell. Fotos bleiben dabei unverändert, hell werden nur SVG-Grafiken; Rahmen werden hell (`--nav-dark-border`). Buttons (`.button`, `.w-button`) behalten immer ihre eigenen Farben, weitere Elemente nimmst du mit `data-nav-keep` aus.
 
 **Eigene Text-, Logo- und Icon-Farbe:** `data-nav-color="#f1f3ec"` zusätzlich auf eine Section mit `data-nav-dark` oder `data-nav-transparent` setzen. Solange die Section hinter der Nav liegt, werden Text, Logo und Icons in dieser Farbe statt in Weiß angezeigt. Logo und Icons (inline SVG, SVG-Datei oder PNG) färbt Baseline über einen berechneten Filter exakt ein, am Markup ändert sich nichts. Beispiel für eine dunkle Nav in Markenfarben: `data-nav-dark="#0d2127" data-nav-color="#f1f3ec"`. Projektweit geht das auch per `--nav-dark-fg` / `--nav-transparent-fg`, Logo und Icons folgen dann ebenfalls. Buttons und `data-nav-keep` bleiben ausgenommen.
 

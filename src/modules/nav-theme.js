@@ -18,6 +18,10 @@
                               sind ausgenommen)
      data-nav-dropdown      → Dropdown-Panel (sichtbar = offen)
      data-nav-transparent   → Section hinter transparenter Nav (Hero)
+     data-nav-transparent="dark"
+                            → wie oben, aber geöffnet (Dropdown/Mobile-Menü)
+                              wird die Nav dunkel wie bei data-nav-dark
+                              statt auf den hellen Default zurückzufallen
      data-nav-dark          → Section, hinter der die Nav schwarz wird:
                               Leiste schwarz, Text und Icons hell
                               (wie transparent, nur mit Hintergrund).
@@ -98,6 +102,9 @@ export function initNavTheme() {
     if (transparent) nav.setAttribute("data-nav-theme", "transparent");
     else if (dark) nav.setAttribute("data-nav-theme", "dark");
     else nav.removeAttribute("data-nav-theme");
+    // Geöffnet dunkel: immer bei data-nav-dark, bei transparent nur mit ="dark"
+    const openDark = !!dark || (!!transparent && transparent.getAttribute("data-nav-transparent") === "dark");
+    nav.toggleAttribute("data-nav-open-dark", openDark);
 
     // Eigene Farbe für die schwarze Version (data-nav-dark="#111")
     const darkColor = (dark && dark.getAttribute("data-nav-dark")) || null;
