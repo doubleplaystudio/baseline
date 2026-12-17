@@ -7,8 +7,11 @@
      in die Hero  → fast sofort (keine helle Leiste, die über
                     dem Video ausblendet und aufblitzt)
      aus der Hero → weiche Blende zurück auf den Default
-   Icons (img, svg) werden per Filter hell, das funktioniert
-   bei einfarbigen Grafiken (Logo, Chevron, Lottie-Icons).
+   Icons (img, svg) werden per Filter in die Textfarbe gebracht,
+   das funktioniert bei einfarbigen Grafiken (Logo, Chevron,
+   Lottie-Icons). Weiß: brightness(0) invert(1). Andere Farben
+   (data-nav-color, --nav-dark-fg …): das JS berechnet einen
+   passenden Filter und setzt ihn als --nav-icon-filter.
    ===================================================== */
 
 [data-nav] {
@@ -19,10 +22,10 @@
    data-nav-dark="#111" (inline auf [data-nav]) Vorrang hat */
 [data-nav][data-nav-theme="dark"] {
   --nav-theme-bg: var(--nav-dark-bg, #000);
-  --nav-theme-fg: var(--nav-dark-fg, #fff);
+  --nav-theme-fg: var(--nav-color, var(--nav-dark-fg, #fff));
 }
 [data-nav][data-nav-theme="transparent"] {
-  --nav-theme-fg: var(--nav-transparent-fg);
+  --nav-theme-fg: var(--nav-color, var(--nav-transparent-fg));
 }
 
 /* Default: weiche Blende zurück (aus der Hero heraus) */
@@ -73,7 +76,7 @@
 
 /* Icons hell (Logo, Chevron, Lottie), Dropdown und Buttons ausgenommen */
 [data-nav][data-nav-theme]:not([data-nav-open]) [data-nav-fg] :is(img, svg):not([data-nav-dropdown] *, [data-nav-keep], [data-nav-keep] *, .button *, .w-button *) {
-  filter: brightness(0) invert(1);
+  filter: var(--nav-icon-filter, brightness(0) invert(1));
 }
 
 /* Dark bleibt auch geöffnet dunkel: Leiste, Dropdown-Panel und Mobile-Menü
@@ -95,7 +98,7 @@
 [data-nav][data-nav-theme="dark"][data-nav-open] [data-nav-bar] :is(img, svg):not([data-nav-dropdown] *, .w-nav-overlay *, [data-nav-keep], [data-nav-keep] *, .button *, .w-button *),
 /* Dropdown + Mobile-Menü: nur SVG (inline oder als Datei), keine Fotos */
 [data-nav][data-nav-theme="dark"] :is([data-nav-dropdown], .w-nav-overlay) :is(svg, img[src$=".svg" i], img[src*=".svg?" i]):not([data-nav-keep], [data-nav-keep] *, .button *, .w-button *) {
-  filter: brightness(0) invert(1);
+  filter: var(--nav-icon-filter, brightness(0) invert(1));
 }
 
 /* Seite abdunkeln, solange ein Dropdown offen ist ([data-nav-dim] als

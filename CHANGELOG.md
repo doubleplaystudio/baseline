@@ -11,6 +11,15 @@ Zum Zurückrollen in Webflow einfach die vorherige Versionsnummer in Head und Fo
 
 ---
 
+## [1.12.0] – 2026-12-17
+
+### Neu
+- Nav Theme: `data-nav-color="#f1f3ec"` auf einer Section mit `data-nav-dark` oder `data-nav-transparent` setzt eine eigene Farbe für Text, Logo und Icons (statt Weiß), solange die Section hinter der Nav liegt. Beispiel: `data-nav-dark="#0d2127" data-nav-color="#f1f3ec"`.
+- Logo und Icons (inline SVG, SVG-Datei, PNG) werden exakt in der Textfarbe eingefärbt: Baseline berechnet dafür einen passenden CSS-Filter (`--nav-icon-filter`). Das gilt auch für Farben aus `--nav-dark-fg` / `--nav-transparent-fg`, die bisher nur den Text betrafen.
+- Weiß verhält sich unverändert, bestehende Seiten sehen identisch aus.
+
+---
+
 ## [1.11.1] – 2026-12-16
 
 ### Fix

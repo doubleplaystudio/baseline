@@ -24,6 +24,14 @@
                               Optional eigene Farbe: data-nav-dark="#111"
                               data-nav-transparent hat Vorrang,
                               data-nav-dark vor data-nav-bg.
+     data-nav-color="#f1f3ec" → zusätzlich auf einer Section mit
+                              data-nav-dark oder data-nav-transparent:
+                              Farbe für Text, Logo und Icons, solange die
+                              Section dahinter liegt (statt Weiß).
+                              Logo/Icons (img, SVG) werden per berechnetem
+                              Filter exakt eingefärbt, ohne Markup-Änderung.
+                              Beispiel: data-nav-dark="#0d2127"
+                                        data-nav-color="#f1f3ec"
      data-nav-bg="#ffffff"  → Section, hinter der die Leiste diese Farbe
                               bekommt (z. B. Wechsel #fbfbfb ↔ #ffffff).
                               Ohne Attribut gilt die Farbe aus Webflow.
@@ -38,6 +46,8 @@
      --nav-transparent-fg   Textfarbe über der Hero (Default #fff)
      --nav-dark-bg          Leistenfarbe bei data-nav-dark (Default #000)
      --nav-dark-fg          Textfarbe bei data-nav-dark (Default #fff)
+   Diese Textfarben gelten auch für Logo und Icons.
+   Reihenfolge: data-nav-color vor den Variablen.
 
    Seite abdunkeln, solange ein Dropdown offen ist:
      data-nav-dim           → leerer Div als erstes Kind von [data-nav]
@@ -54,6 +64,8 @@
    CSS: css/modules/nav-theme.css
    ===================================================== */
 
+import { colorToFilter } from "../core/color-filter.js";
+
 export function initNavTheme() {
   const nav = document.querySelector("[data-nav]");
   const zones = Array.from(document.querySelectorAll("[data-nav-transparent]"));
@@ -66,6 +78,8 @@ export function initNavTheme() {
   const bar = nav.querySelector("[data-nav-bar]") || nav;
   let currentBg = null;
   let currentDark = null;
+  let currentColor = null;
+  let currentFgKey = null;
 
   // Transparent, solange eine markierte Section unter die Unterkante der Nav reicht
   let frame = null;
@@ -79,7 +93,7 @@ export function initNavTheme() {
       const r = z.getBoundingClientRect();
       return r.top < navBottom && r.bottom > navBottom;
     };
-    const transparent = zones.some(isBehind);
+    const transparent = zones.find(isBehind);
     const dark = transparent ? null : darkZones.find(isBehind);
     if (transparent) nav.setAttribute("data-nav-theme", "transparent");
     else if (dark) nav.setAttribute("data-nav-theme", "dark");
@@ -92,6 +106,16 @@ export function initNavTheme() {
       if (darkColor) nav.style.setProperty("--nav-dark-bg", darkColor);
       else nav.style.removeProperty("--nav-dark-bg");
     }
+
+    // Eigene Text-/Icon-Farbe der aktiven Section (data-nav-color="#f1f3ec")
+    const active = transparent || dark;
+    const color = (active && active.getAttribute("data-nav-color")) || null;
+    if (color !== currentColor) {
+      currentColor = color;
+      if (color) nav.style.setProperty("--nav-color", color);
+      else nav.style.removeProperty("--nav-color");
+    }
+    syncIconFilter(active ? (transparent ? "transparent" : "dark") : null);
 
     // Leistenfarbe: Section, die hinter der Mitte der Leiste liegt
     if (bgZones.length) {
@@ -110,6 +134,19 @@ export function initNavTheme() {
       }
     }
   }
+  // Logo/Icons in der Textfarbe: Filter aus der aufgelösten --nav-theme-fg
+  // berechnen (auch für Farben aus --nav-dark-fg / --nav-transparent-fg).
+  // Weiß = bisheriger Default, dann bleibt die Variable leer.
+  function syncIconFilter(theme) {
+    const key = theme + "|" + currentColor + "|" + currentDark;
+    if (key === currentFgKey) return;
+    currentFgKey = key;
+    const fg = theme ? getComputedStyle(nav).getPropertyValue("--nav-theme-fg").trim() : "";
+    const filter = fg ? colorToFilter(fg) : null;
+    if (filter && filter !== "brightness(0) invert(1)") nav.style.setProperty("--nav-icon-filter", filter);
+    else nav.style.removeProperty("--nav-icon-filter");
+  }
+
   function schedule() {
     if (!frame) frame = requestAnimationFrame(update);
   }
