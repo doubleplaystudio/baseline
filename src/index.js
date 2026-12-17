@@ -23,6 +23,7 @@ import { preloaderLeaving, signalPreloaderLeaving } from "./core/signals.js";
 import { initLenis } from "./modules/lenis.js";
 import { initNavUnderline } from "./modules/nav-underline.js";
 import { initNavTheme } from "./modules/nav-theme.js";
+import { initNavHide } from "./modules/nav-hide.js";
 import { initFooterUnderline } from "./modules/footer-underline.js";
 import { initCounter } from "./modules/counter.js";
 import { initStroke } from "./modules/stroke.js";
@@ -91,6 +92,7 @@ function setup() {
 const modules = [
   ["nav-underline",    initNavUnderline],
   ["nav-theme",        initNavTheme],
+  ["nav-hide",         initNavHide],
   ["footer-underline", initFooterUnderline],
   ["counter",          initCounter],
   ["stroke",           initStroke],

@@ -1,0 +1,19 @@
+/* =====================================================
+   Nav Hide – Nav beim Runterscrollen nach oben rausschieben
+   JS: modules/nav-hide.js (Attribute und Ablauf dort)
+
+   transform nur im ausgeblendeten Zustand: Eine Transform auf
+   [data-nav] würde sonst fixe Kinder (data-nav-dim, Mobile-Menü)
+   an die Nav statt an den Viewport binden.
+   ===================================================== */
+
+[data-nav-hide] {
+  transition: transform var(--nav-hide-duration, 0.5s) var(--nav-hide-ease, cubic-bezier(0.65, 0, 0.35, 1));
+}
+[data-nav-hide][data-nav-hidden] {
+  transform: translateY(-100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-nav-hide] { transition-duration: 0.01s; }
+}

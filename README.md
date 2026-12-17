@@ -92,6 +92,7 @@ Projekt-Code, der auf den Preloader warten muss: `window.Baseline.preloaderLeavi
 | Bouncy Tabs | `data-bouncy-tabs-init`, `-nav`, `-button`, `-indicator`, `-panel`, `-auto` … | `bouncy-tabs.js` |
 | Accordion | `data-accordion` (`="single"`), `data-accordion-item`, `-trigger`, `-content` | `accordion.js` |
 | Nav Stagger | `data-nav-stagger` auf der Liste der Menüpunkte | nur CSS: `css/modules/nav-stagger.css` |
+| Nav Hide | `data-nav-hide`, optional `data-nav-hide-offset`, `data-nav-hide-threshold` | `nav-hide.js` |
 
 **Mobile-Menü (unter 992 px):** immer bildschirmhoch (`100dvh`, Fallback `100svh`) (minus Leiste, über `--nav-bar-h`), scrollt bei langen Menüs in sich, die Seite dahinter bleibt stehen (auch mit Lenis). Nach dem Schließen misst die Nav ihren Zustand neu, z. B. transparent über der Hero. `<html>` trägt `data-nav-menu-open`, solange das Menü offen ist – gut für eigene Einblend-Animationen der Menüpunkte.
 
@@ -104,6 +105,8 @@ Projekt-Code, der auf den Preloader warten muss: `window.Baseline.preloaderLeavi
 **Eigene Text-, Logo- und Icon-Farbe:** `data-nav-color="#f1f3ec"` zusätzlich auf eine Section mit `data-nav-dark` oder `data-nav-transparent` setzen. Solange die Section hinter der Nav liegt, werden Text, Logo und Icons in dieser Farbe statt in Weiß angezeigt. Logo und Icons (inline SVG, SVG-Datei oder PNG) färbt Baseline über einen berechneten Filter exakt ein, am Markup ändert sich nichts. Beispiel für eine dunkle Nav in Markenfarben: `data-nav-dark="#0d2127" data-nav-color="#f1f3ec"`. Projektweit geht das auch per `--nav-dark-fg` / `--nav-transparent-fg`, Logo und Icons folgen dann ebenfalls. Buttons und `data-nav-keep` bleiben ausgenommen.
 
 **Nav-Farbe je Section:** `data-nav-bg="#ffffff"` auf einer Section färbt die Leiste (`data-nav-bar`), das Dropdown-Panel (`data-nav-dropdown`) und das offene Mobile-Menü, solange die Section dahinter liegt. Sections ohne Attribut behalten die Farbe aus Webflow, `data-nav-transparent` hat Vorrang. Die Nav bekommt dabei `--nav-bar-bg` und `data-nav-bg-active`. Damit lassen sich z. B. Buttons in der Nav projektweise anpassen: `[data-nav][data-nav-bg-active] .button { background: #f1f1f1; }`
+
+**Nav beim Scrollen aus- und einblenden:** `data-nav-hide` auf den Nav-Wrapper (`[data-nav]`) setzen. Beim Runterscrollen schiebt sich die Nav nach oben aus dem Viewport, beim Hochscrollen kommt sie zurück. Ganz oben ist sie immer sichtbar. Optional: `data-nav-hide-offset="120"` (erst ab so vielen px ausblenden, Default 1,5 × Nav-Höhe) und `data-nav-hide-threshold="10"` (px in eine Richtung, bevor sie reagiert). Offenes Dropdown/Mobile-Menü und Tastatur-Fokus halten sie eingeblendet. Tempo: `--nav-hide-duration` (Default `0.5s`), `--nav-hide-ease`. Eigener Code: `window.Baseline.navHide()` / `navShow()`.
 
 **Accordion / FAQ:** Öffnen und Schließen bleibt bei der Webflow Interaction (Trigger "Mouse click (tap)", 1. Klick auf, 2. Klick zu, geschlossen = Höhe 0). Baseline ergänzt:
 

@@ -11,6 +11,16 @@ Zum Zurückrollen in Webflow einfach die vorherige Versionsnummer in Head und Fo
 
 ---
 
+## [1.13.0] – 2026-12-17
+
+### Neu
+- Nav Hide: `data-nav-hide` auf dem Nav-Wrapper schiebt die Nav beim Runterscrollen nach oben aus dem Viewport und beim Hochscrollen wieder hinein. Ganz oben immer sichtbar.
+- Optionen: `data-nav-hide-offset` (ab wann, Default 1,5 × Nav-Höhe), `data-nav-hide-threshold` (Toleranz in px, Default 10), CSS `--nav-hide-duration` / `--nav-hide-ease`.
+- Bleibt sichtbar bei offenem Dropdown/Mobile-Menü und bei Tastatur-Fokus. API: `window.Baseline.navHide()` / `navShow()`.
+- Ohne Attribut ändert sich nichts.
+
+---
+
 ## [1.12.0] – 2026-12-17
 
 ### Neu
