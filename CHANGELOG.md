@@ -13,6 +13,15 @@ Zum Zurückrollen in Webflow einfach die vorherige Versionsnummer in Head und Fo
 
 ---
 
+## [1.21.0] – 2026-12-20
+
+### Neu
+- Nav Burger: Lottie im Menü-Button per Code statt Webflow Interaction. `data-nav-burger` auf das Lottie-Element: Menü auf → Lottie bis 30 %, Menü zu → zurück auf 0, je 400 ms. Gekoppelt an den echten Menü-Zustand (`.w--open`).
+- Optionen: `data-nav-burger="30"` (Zielwert in %), `data-nav-burger-duration` (ms). Reduced Motion ohne Animation.
+- Damit kommt die Navigation komplett ohne Webflow Interactions aus (Nav Dropdown, Nav Sub, Nav Burger). Ohne Attribut ändert sich nichts.
+
+---
+
 ## [1.20.0] – 2026-12-20
 
 ### Neu

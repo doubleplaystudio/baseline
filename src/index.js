@@ -26,6 +26,7 @@ import { initNavTheme } from "./modules/nav-theme.js";
 import { initNavHide } from "./modules/nav-hide.js";
 import { initNavSub } from "./modules/nav-sub.js";
 import { initNavDropdown } from "./modules/nav-dropdown.js";
+import { initNavBurger } from "./modules/nav-burger.js";
 import { initFooterUnderline } from "./modules/footer-underline.js";
 import { initCounter } from "./modules/counter.js";
 import { initStroke } from "./modules/stroke.js";
@@ -97,6 +98,7 @@ const modules = [
   ["nav-hide",         initNavHide],
   ["nav-sub",          initNavSub],
   ["nav-dropdown",     initNavDropdown],
+  ["nav-burger",       initNavBurger],
   ["footer-underline", initFooterUnderline],
   ["counter",          initCounter],
   ["stroke",           initStroke],

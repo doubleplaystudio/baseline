@@ -16,16 +16,16 @@ Diese Single Source of Truth wird per jsDelivr in jedes Projekt geladen. Jedes P
 
 ```html
 <!-- Head -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/doubleplaystudio/baseline@1.20.0/dist/baseline.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/doubleplaystudio/baseline@1.21.0/dist/baseline.min.css">
 
 <!-- Footer, nach allen Libraries -->
-<script src="https://cdn.jsdelivr.net/gh/doubleplaystudio/baseline@1.20.0/dist/baseline.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/doubleplaystudio/baseline@1.21.0/dist/baseline.min.js"></script>
 ```
 
 **Module abschalten:** Bringt ein Projekt eine eigene Variante mit denselben Attributen mit (z. B. einen eigenen Counter), schaltet `data-skip` auf dem Script-Tag die Baseline-Module ab. Namen wie in der `modules`-Liste in `src/index.js`, plus `lenis`:
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/doubleplaystudio/baseline@1.20.0/dist/baseline.min.js" data-skip="reveal, counter"></script>
+<script src="https://cdn.jsdelivr.net/gh/doubleplaystudio/baseline@1.21.0/dist/baseline.min.js" data-skip="reveal, counter"></script>
 ```
 
 > **Immer eine feste Version angeben** (`@1.0.0`), niemals `@latest` oder `@main`. Sonst kann ein Update für Projekt C unbemerkt Projekt A verändern.
@@ -94,6 +94,7 @@ Projekt-Code, der auf den Preloader warten muss: `window.Baseline.preloaderLeavi
 | Nav Stagger | `data-nav-stagger` auf der Liste der Menüpunkte | nur CSS: `css/modules/nav-stagger.css` |
 | Nav Hide | `data-nav-hide` (Nav), `data-nav-hide-zone` (Section), optional `data-nav-hide-offset`, `data-nav-hide-threshold` | `nav-hide.js` |
 | Nav Dropdown | `data-nav-dropdown-wrap`, `data-nav-dropdown`, optional `-toggle`, `-icon`, `-item`, `-display`, `-delay` | `nav-dropdown.js` |
+| Nav Burger | `data-nav-burger` (Lottie im Menü-Button), optional `="30"`, `data-nav-burger-duration` | `nav-burger.js` |
 | Nav Sub | `data-nav-sub`, `data-nav-sub-toggle`, `data-nav-sub-list`, optional `data-nav-sub-icon` | `nav-sub.js` |
 
 **Mobile-Menü (unter 992 px):** immer bildschirmhoch (`100dvh`, Fallback `100svh`) (minus Leiste, über `--nav-bar-h`), scrollt bei langen Menüs in sich, die Seite dahinter bleibt stehen (auch mit Lenis). Nach dem Schließen misst die Nav ihren Zustand neu, z. B. transparent über der Hero. `<html>` trägt `data-nav-menu-open`, solange das Menü offen ist – gut für eigene Einblend-Animationen der Menüpunkte.
@@ -101,6 +102,8 @@ Projekt-Code, der auf den Preloader warten muss: `window.Baseline.preloaderLeavi
 **Menüpunkte nacheinander einblenden:** `data-nav-stagger` auf die Liste der Menüpunkte setzen (z. B. `.nav-items-list`). Unter 992 px blenden die direkten Kinder beim Öffnen weich mit Blur nacheinander ein. Funktioniert mit dem Baseline Nav Theme und mit der normalen Webflow Navbar (die setzt `data-nav-menu-open` auf `.w-nav-menu`). Timing per `--nav-stagger-start`, `--nav-stagger-step`, `--nav-stagger-duration`.
 
 **Dropdown on Hover (Desktop) per Code:** ersetzt die Webflow Interaction. `data-nav-dropdown-wrap` auf den Hover-Bereich (z. B. das `li` mit Trigger und Panel), das Panel trägt wie gehabt `data-nav-dropdown`. Ab 992 px: Panel klappt auf (scaleY, Richtung über `transform-origin` in Webflow), Chevron dreht auf -180°, die Unterpunkte blenden nacheinander mit 3rem Hub ein. Schließen umgekehrt, mit kurzer Verzögerung gegen Flackern (`data-nav-dropdown-delay`, Default 120 ms). Tastatur: Fokus öffnet, Esc schließt, `aria-expanded`. Touch ohne Hover: Tippen öffnet/schließt. Trigger, Chevron und Unterpunkte werden automatisch erkannt (erster Link, erstes Icon darin, alle Links im Panel), sonst `data-nav-dropdown-toggle`, `-icon`, `-item`. Display des offenen Panels: `data-nav-dropdown-display` (Default `flex`). Die Webflow Interaction fürs Dropdown dabei entfernen.
+
+**Burger-Lottie per Code:** ersetzt die Interactions „Navbar open/close“. `data-nav-burger` auf das Lottie-Element im Menü-Button (`.w-nav-button`). Öffnet sich das Menü, spielt die Lottie bis 30 % (Burger → X), beim Schließen zurück auf 0, in 400 ms. Gekoppelt an den echten Menü-Zustand, also auch beim Schließen über einen Link oder die Tastatur. Anpassen: `data-nav-burger="30"` (Zielwert in %), `data-nav-burger-duration="400"` (ms). Die Lottie bleibt ein normales Webflow-Lottie-Element (Autoplay und Loop aus).
 
 **Unterpunkte im Mobile-Menü aufklappen:** Desktop bleibt beim Dropdown on Hover. Unter 992 px öffnet ein Menüpunkt seine Unterpunkte als Text-Links direkt darunter: Die Höhe klappt weich auf, und jeder Unterpunkt blendet im Stil von Nav Stagger ein, sobald seine halbe Zeile Platz hat (ohne Maske, der Blur bleibt weich). Beim Schließen blenden erst die Punkte aus, dann klappt die Höhe zu. Chevron dreht um 180°, alle anderen Menüpunkte werden ausgegraut. Immer nur ein Punkt offen, zweiter Klick schließt, beim Schließen des Menüs klappt alles zu.
 
