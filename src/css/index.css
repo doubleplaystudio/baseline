@@ -21,6 +21,7 @@
 @import "./modules/nav-theme.css";
 @import "./modules/nav-stagger.css";
 @import "./modules/nav-sub.css";
+@import "./modules/nav-dropdown.css";
 @import "./modules/nav-hide.css";
 @import "./modules/tab-checkbox.css";
 @import "./modules/forms.css";

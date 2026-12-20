@@ -13,6 +13,16 @@ Zum Zurückrollen in Webflow einfach die vorherige Versionsnummer in Head und Fo
 
 ---
 
+## [1.20.0] – 2026-12-20
+
+### Neu
+- Nav Dropdown: Dropdown on Hover (Desktop, ab 992 px) per Code statt Webflow Interaction. `data-nav-dropdown-wrap` auf den Hover-Bereich, Panel wie gehabt `data-nav-dropdown`.
+- Ablauf wie die bisherige Interaction: Panel scaleY 0 → 1 (.3s circ.out), Chevron -180°, Unterpunkte Fade + 3rem Hub ab .2s, je .05s versetzt. Schließen umgekehrt, danach `display: none`.
+- Zusätzlich: Schließ-Verzögerung gegen Flackern (`data-nav-dropdown-delay`, Default 120 ms), Tastatur (Fokus öffnet, Esc schließt, `aria-expanded`), Touch ohne Hover (Tippen öffnet/schließt, Tippen außerhalb schließt), Reduced Motion ohne Animation.
+- Nav Theme und `data-nav-dim` erkennen das offene Panel wie bisher. Ohne `data-nav-dropdown-wrap` ändert sich nichts.
+
+---
+
 ## [1.19.1] – 2026-12-20
 
 ### Fix

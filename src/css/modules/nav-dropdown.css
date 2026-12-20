@@ -1,0 +1,14 @@
+/* =====================================================
+   Nav Dropdown – Dropdown on Hover (Desktop)
+   JS: modules/nav-dropdown.js (Struktur und Ablauf dort)
+
+   Startzustand, bevor das JS übernimmt: Panel zu, kein
+   Aufblitzen beim Laden. Danach steuert GSAP Display,
+   Höhe (scaleY), Chevron und Unterpunkte.
+   Klapp-Richtung: transform-origin des Panels aus Webflow
+   (z. B. 50% 0 = von oben).
+   ===================================================== */
+
+[data-nav-dropdown-wrap] [data-nav-dropdown] {
+  display: none;
+}
