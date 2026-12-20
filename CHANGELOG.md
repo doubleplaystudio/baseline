@@ -13,6 +13,15 @@ Zum Zurückrollen in Webflow einfach die vorherige Versionsnummer in Head und Fo
 
 ---
 
+## [1.16.2] – 2026-12-20
+
+### Fix
+- Nav Sub: Aufklappen springt nicht mehr am Ende. Die Zielhöhe wird jetzt mit `height: auto` gemessen; Unterpunkte mit `height: 100 %` (z. B. `.nav-link`) und `justify-content: center` auf der Liste verfälschen die Messung nicht mehr.
+- Nav Sub: Geschlossen kein zusätzlicher Abstand mehr unter dem Menüpunkt. Der Gap auf `[data-nav-sub]` wird auf 0 gesetzt, der Abstand zu den Unterpunkten klappt als `--nav-sub-offset` (Default `1rem`) mit auf.
+- Underline: Mobile (unter 992 px) keine Underline mehr in der Navigation, auch nicht beim aktiven Link.
+
+---
+
 ## [1.16.1] – 2026-12-20
 
 ### Fix

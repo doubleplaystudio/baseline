@@ -21,11 +21,33 @@
     flex-shrink: 0;
   }
 
-  /* Geschlossen: Höhe 0, das JS animiert auf die Inhaltshöhe */
+  /* Kein Gap im Menüpunkt: geschlossen bliebe sonst ein Leerraum unter
+     dem Toggle. Der Abstand zu den Unterpunkten sitzt stattdessen im
+     ersten Unterpunkt und klappt mit auf (--nav-sub-offset). */
+  [data-nav-sub] {
+    row-gap: 0 !important; /* gewinnt gegen Gap aus Kombi-Klassen in Webflow */
+  }
+
+  /* Geschlossen: Höhe 0, das JS animiert auf die Inhaltshöhe.
+     Inhalt oben ausrichten, damit beim Auf-/Zuklappen nichts springt */
   [data-nav-sub-list] {
     height: 0;
     overflow: hidden;
+    justify-content: flex-start;
     transition: height var(--nav-sub-duration, 0.5s) cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  /* Unterpunkte in natürlicher Höhe: Link-Klassen mit height:100 %
+     würden sich sonst an der animierten Listenhöhe ausrichten */
+  [data-nav-sub-list] > * {
+    height: auto;
+    flex-shrink: 0;
+  }
+
+  /* Abstand zwischen Toggle und Unterpunkten: als Margin im ersten
+     Unterpunkt (Padding auf der Liste ließe sich nicht auf 0 klappen) */
+  [data-nav-sub-list] > :first-child {
+    margin-top: var(--nav-sub-offset, 1rem);
   }
 
   /* Chevron dreht beim Öffnen */

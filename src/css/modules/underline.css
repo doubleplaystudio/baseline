@@ -30,3 +30,12 @@
 .nav-link-transparent.w--current .nav-link-txt-transparent .underline-line {
   transform: scaleX(1);
 }
+
+/* Mobile (unter 992 px): keine Underline in der Navigation,
+   auch nicht beim aktiven Link */
+@media screen and (max-width: 991px) {
+  .nav-link-txt .underline-line,
+  .nav-link-txt-transparent .underline-line {
+    display: none;
+  }
+}

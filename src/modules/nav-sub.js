@@ -26,6 +26,10 @@
 
    Anpassen per CSS-Variable:
      --nav-sub-duration      Dauer Auf-/Zuklappen (Default .5s)
+     --nav-sub-offset        Abstand zwischen Toggle und Unterpunkten
+                             (Default 1rem; der Gap des Menüpunkts wird
+                             dafür auf 0 gesetzt, damit geschlossen kein
+                             Leerraum bleibt)
      --nav-sub-dim-opacity   Deckkraft der ausgegrauten Punkte (Default .35)
      --nav-sub-start         Verzögerung vor dem ersten Unterpunkt (Default .05s)
      --nav-sub-step          Abstand zwischen den Unterpunkten (Default .06s)
@@ -98,7 +102,15 @@ export function initNavSub() {
     item.open = true;
     item.sub.setAttribute("data-nav-sub-open", "");
     item.toggle.setAttribute("aria-expanded", "true");
-    item.list.style.height = item.list.scrollHeight + "px";
+    // Zielhöhe mit height:auto messen – scrollHeight ist bei
+    // justify-content:center und Höhe 0 zu klein (Inhalt ragt nach oben raus)
+    const list = item.list;
+    const from = list.offsetHeight;
+    list.style.height = "auto";
+    const to = list.offsetHeight;
+    list.style.height = from + "px";
+    void list.offsetHeight;
+    list.style.height = to + "px";
     syncActive();
   }
 
