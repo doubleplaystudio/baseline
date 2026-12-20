@@ -22,10 +22,12 @@
 
    Zustände (Styling im CSS):
      data-nav-sub-open    → auf dem offenen [data-nav-sub]
+     data-nav-sub-closing → kurz beim Schließen (Ausblenden)
      data-nav-sub-active  → auf der Liste, solange ein Punkt offen ist
 
    Anpassen per CSS-Variable:
-     --nav-sub-duration      Dauer Auf-/Zuklappen (Default .5s)
+     --nav-sub-duration      Drehung des Chevrons (Default .5s)
+     --nav-sub-out           Ausblenden beim Schließen in s (Default .25)
      --nav-sub-offset        Abstand zwischen Toggle und Unterpunkten
                              (Default 1rem; der Gap des Menüpunkts wird
                              dafür auf 0 gesetzt, damit geschlossen kein
@@ -72,7 +74,7 @@ export function initNavSub() {
       });
     }
 
-    const item = { sub, toggle, list, open: false };
+    const item = { sub, toggle, list, open: false, timer: null };
     items.push(item);
 
     toggle.addEventListener("click", (e) => {
@@ -88,44 +90,33 @@ export function initNavSub() {
       }
     });
 
-    // Nach dem Aufklappen auf auto, damit sich die Höhe anpassen kann
-    list.addEventListener("transitionend", (e) => {
-      if (e.target === list && e.propertyName === "height" && item.open) {
-        list.style.height = "auto";
-      }
-    });
   });
 
   if (!items.length) return;
 
+  // Öffnen: Liste steht sofort in voller Höhe, die Unterpunkte blenden
+  // per CSS ein (keine Höhen-Animation, keine Maske, die den Blur schneidet)
   function open(item) {
+    clearTimeout(item.timer);
     item.open = true;
+    item.sub.removeAttribute("data-nav-sub-closing");
     item.sub.setAttribute("data-nav-sub-open", "");
     item.toggle.setAttribute("aria-expanded", "true");
-    // Zielhöhe mit height:auto messen – scrollHeight ist bei
-    // justify-content:center und Höhe 0 zu klein (Inhalt ragt nach oben raus)
-    const list = item.list;
-    const from = list.offsetHeight;
-    list.style.height = "auto";
-    const to = list.offsetHeight;
-    list.style.height = from + "px";
-    void list.offsetHeight;
-    list.style.height = to + "px";
     syncActive();
   }
 
+  // Schließen: Unterpunkte kurz ausblenden, dann Liste ausblenden
   function close(item, instant) {
+    clearTimeout(item.timer);
     item.open = false;
     item.sub.removeAttribute("data-nav-sub-open");
     item.toggle.setAttribute("aria-expanded", "false");
-    const list = item.list;
     if (instant) {
-      list.style.height = "";
+      item.sub.removeAttribute("data-nav-sub-closing");
     } else {
-      // von der aktuellen Höhe (auto) zurück auf 0 animieren
-      list.style.height = list.offsetHeight + "px";
-      void list.offsetHeight;
-      list.style.height = "0px";
+      item.sub.setAttribute("data-nav-sub-closing", "");
+      const ms = parseFloat(getComputedStyle(item.sub).getPropertyValue("--nav-sub-out")) * 1000 || 250;
+      item.timer = setTimeout(() => item.sub.removeAttribute("data-nav-sub-closing"), ms);
     }
     syncActive();
   }

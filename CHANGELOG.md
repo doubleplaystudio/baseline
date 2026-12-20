@@ -13,6 +13,15 @@ Zum Zurückrollen in Webflow einfach die vorherige Versionsnummer in Head und Fo
 
 ---
 
+## [1.17.0] – 2026-12-20
+
+### Geändert
+- Nav Sub: Die Liste der Unterpunkte steht beim Öffnen sofort in voller Höhe, animiert werden nur noch die Unterpunkte (Blur, Fade, leichter Hub). Keine Höhen-Animation und keine Maske mehr, die den Blur an einer harten Kante abschneidet.
+- Beim Schließen blenden die Unterpunkte kurz aus (`--nav-sub-out`, Default `.25` s), danach verschwindet die Liste. Zustand währenddessen: `data-nav-sub-closing`.
+- `--nav-sub-duration` steuert nur noch die Drehung des Chevrons.
+
+---
+
 ## [1.16.2] – 2026-12-20
 
 ### Fix
