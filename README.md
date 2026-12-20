@@ -16,16 +16,16 @@ Diese Single Source of Truth wird per jsDelivr in jedes Projekt geladen. Jedes P
 
 ```html
 <!-- Head -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/doubleplaystudio/baseline@1.16.0/dist/baseline.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/doubleplaystudio/baseline@1.16.1/dist/baseline.min.css">
 
 <!-- Footer, nach allen Libraries -->
-<script src="https://cdn.jsdelivr.net/gh/doubleplaystudio/baseline@1.16.0/dist/baseline.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/doubleplaystudio/baseline@1.16.1/dist/baseline.min.js"></script>
 ```
 
 **Module abschalten:** Bringt ein Projekt eine eigene Variante mit denselben Attributen mit (z. B. einen eigenen Counter), schaltet `data-skip` auf dem Script-Tag die Baseline-Module ab. Namen wie in der `modules`-Liste in `src/index.js`, plus `lenis`:
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/doubleplaystudio/baseline@1.16.0/dist/baseline.min.js" data-skip="reveal, counter"></script>
+<script src="https://cdn.jsdelivr.net/gh/doubleplaystudio/baseline@1.16.1/dist/baseline.min.js" data-skip="reveal, counter"></script>
 ```
 
 > **Immer eine feste Version angeben** (`@1.0.0`), niemals `@latest` oder `@main`. Sonst kann ein Update für Projekt C unbemerkt Projekt A verändern.

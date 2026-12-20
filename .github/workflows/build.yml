@@ -1,6 +1,6 @@
 # Baut dist/ automatisch, sobald sich etwas in src/ ändert.
 # Du bearbeitest nur src/ – dist/ wird von hier aus committet.
-# Versions-Tags (v1.2.0 …) setzt du weiterhin selbst.
+# Versions-Tags setzt du weiterhin selbst, genau wie die Version ohne v (z. B. 1.16.1).
 
 name: Build
 

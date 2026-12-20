@@ -7,7 +7,17 @@ Versionen nach dem Schema `MAJOR.MINOR.PATCH`:
 - **MINOR** (`1.1.0`): neues Modul oder neue Option, abwärtskompatibel
 - **MAJOR** (`2.0.0`): bestehende Seiten müssen angepasst werden (Attribut umbenannt, Verhalten geändert)
 
+Release-Tags heißen genau wie die Version, ohne `v` (z. B. `1.16.1`), damit Tag, Changelog und Webflow-URL identisch sind.
+
 Zum Zurückrollen in Webflow einfach die vorherige Versionsnummer in Head und Footer eintragen.
+
+---
+
+## [1.16.1] – 2026-12-20
+
+### Fix
+- Release-Tag: `1.16.0` zeigte versehentlich auf den Stand von 1.15.0, jsDelivr hat darunter die alte Version ohne Nav Sub ausgeliefert. 1.16.1 enthält Nav Sub. Für Nav Sub diese Version verwenden.
+- Ab jetzt heißen Release-Tags genau wie die Version, ohne `v` (z. B. `1.16.1`). Ältere `v…`-Tags bleiben bestehen.
 
 ---
 
