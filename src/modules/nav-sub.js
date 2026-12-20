@@ -34,7 +34,7 @@
                              = später, negativ = früher (Default 0 = sobald
                              die halbe Zeile Platz hat)
      --nav-sub-offset        Abstand zwischen Toggle und Unterpunkten
-                             (Default 1rem; der Gap des Menüpunkts wird
+                             (Default 2rem; der Gap des Menüpunkts wird
                              dafür auf 0 gesetzt, damit geschlossen kein
                              Leerraum bleibt)
      --nav-sub-dim-opacity   Deckkraft der ausgegrauten Punkte (Default .35)

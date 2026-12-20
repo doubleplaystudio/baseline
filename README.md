@@ -16,16 +16,16 @@ Diese Single Source of Truth wird per jsDelivr in jedes Projekt geladen. Jedes P
 
 ```html
 <!-- Head -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/doubleplaystudio/baseline@1.19.0/dist/baseline.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/doubleplaystudio/baseline@1.19.1/dist/baseline.min.css">
 
 <!-- Footer, nach allen Libraries -->
-<script src="https://cdn.jsdelivr.net/gh/doubleplaystudio/baseline@1.19.0/dist/baseline.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/doubleplaystudio/baseline@1.19.1/dist/baseline.min.js"></script>
 ```
 
 **Module abschalten:** Bringt ein Projekt eine eigene Variante mit denselben Attributen mit (z. B. einen eigenen Counter), schaltet `data-skip` auf dem Script-Tag die Baseline-Module ab. Namen wie in der `modules`-Liste in `src/index.js`, plus `lenis`:
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/doubleplaystudio/baseline@1.19.0/dist/baseline.min.js" data-skip="reveal, counter"></script>
+<script src="https://cdn.jsdelivr.net/gh/doubleplaystudio/baseline@1.19.1/dist/baseline.min.js" data-skip="reveal, counter"></script>
 ```
 
 > **Immer eine feste Version angeben** (`@1.0.0`), niemals `@latest` oder `@main`. Sonst kann ein Update für Projekt C unbemerkt Projekt A verändern.
@@ -109,7 +109,7 @@ Projekt-Code, der auf den Preloader warten muss: `window.Baseline.preloaderLeavi
     [data-nav-sub-list]           → Wrapper, je Unterpunkt ein direktes Kind
 ```
 
-Zustände: `data-nav-sub-open` (offener Punkt), `data-nav-sub-in` (eingeblendeter Unterpunkt), `data-nav-sub-closing`, `data-nav-sub-active` (Liste). Anpassen: `--nav-sub-height` (Aufklappen in s, Default `.5`), `--nav-sub-buffer` (Einblend-Zeitpunkt in px, positiv = später), `--nav-sub-duration` (Chevron, Default `.5s`), `--nav-sub-out` (Ausblenden beim Schließen in s, Default `.25`), `--nav-sub-offset` (Abstand Toggle zu Unterpunkten, Default `1rem`, ersetzt den Gap des Menüpunkts), `--nav-sub-dim-opacity` (Default `.35`), `--nav-sub-start`, `--nav-sub-step`. Toggle bekommt `aria-expanded` / `aria-controls`, Divs zusätzlich Tastatur-Bedienung.
+Zustände: `data-nav-sub-open` (offener Punkt), `data-nav-sub-in` (eingeblendeter Unterpunkt), `data-nav-sub-closing`, `data-nav-sub-active` (Liste). Anpassen: `--nav-sub-height` (Aufklappen in s, Default `.5`), `--nav-sub-buffer` (Einblend-Zeitpunkt in px, positiv = später), `--nav-sub-duration` (Chevron, Default `.5s`), `--nav-sub-out` (Ausblenden beim Schließen in s, Default `.25`), `--nav-sub-offset` (Abstand Toggle zu Unterpunkten, Default `2rem`, ersetzt den Gap des Menüpunkts), `--nav-sub-dim-opacity` (Default `.35`), `--nav-sub-start`, `--nav-sub-step`. Toggle bekommt `aria-expanded` / `aria-controls`, Divs zusätzlich Tastatur-Bedienung.
 
 **Seite abdunkeln bei offenem Dropdown:** leeren Div mit `data-nav-dim` als **erstes Kind** von `[data-nav]` anlegen. Er liegt unter der Leiste und über der Seite und blendet ein, solange ein `data-nav-dropdown` offen ist. `data-nav-dim="menu"` dunkelt zusätzlich beim Mobile-Menü ab. Stärke/Farbe: `--nav-dim-color` (Default `rgba(0,0,0,.4)`). Im Designer darf der Div Höhe 0 haben, live wird er trotzdem bildschirmfüllend. Für eigene Effekte setzt Baseline außerdem `data-nav-dropdown-open` / `data-nav-menu-open` auf `<html>`.
 

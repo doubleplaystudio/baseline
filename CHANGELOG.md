@@ -13,6 +13,13 @@ Zum Zurückrollen in Webflow einfach die vorherige Versionsnummer in Head und Fo
 
 ---
 
+## [1.19.1] – 2026-12-20
+
+### Fix
+- Nav Sub: Abstand zwischen Toggle und erstem Unterpunkt jetzt standardmäßig `2rem` (vorher `1rem`), passend zum Abstand der Menüpunkte. Weiterhin anpassbar über `--nav-sub-offset`.
+
+---
+
 ## [1.19.0] – 2026-12-20
 
 ### Geändert

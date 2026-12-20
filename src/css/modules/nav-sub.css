@@ -62,7 +62,7 @@
   /* Abstand zwischen Toggle und Unterpunkten: als Margin im ersten
      Unterpunkt (bleibt geschlossen mit der Liste ausgeblendet) */
   [data-nav-sub-list] > :first-child {
-    margin-top: var(--nav-sub-offset, 1rem);
+    margin-top: var(--nav-sub-offset, 2rem);
   }
 
   /* Chevron dreht beim Öffnen */
