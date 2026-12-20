@@ -13,6 +13,15 @@ Zum Zurückrollen in Webflow einfach die vorherige Versionsnummer in Head und Fo
 
 ---
 
+## [1.18.0] – 2026-12-20
+
+### Geändert
+- Nav Sub: Öffnen in zwei Schritten. Erst klappt die Höhe weich auf (die Menüpunkte darunter rutschen nach, `--nav-sub-height`, Default `.5` s), danach blenden die Unterpunkte nacheinander ein. Die Maske fällt vor dem Einblenden weg, der Blur wird nicht abgeschnitten.
+- Schließen umgekehrt: erst blenden die Unterpunkte aus (`--nav-sub-out`), dann klappt die Höhe zu.
+- Neuer Zustand `data-nav-sub-ready` (Höhe steht, Unterpunkte blenden ein).
+
+---
+
 ## [1.17.0] – 2026-12-20
 
 ### Geändert
