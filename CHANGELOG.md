@@ -13,6 +13,18 @@ Zum Zurückrollen in Webflow einfach die vorherige Versionsnummer in Head und Fo
 
 ---
 
+## [1.19.0] – 2026-12-20
+
+### Geändert
+- Nav Sub: Die Unterpunkte warten nicht mehr, bis die Höhe komplett aufgeklappt ist. Jeder Punkt blendet ein, sobald seine halbe Zeile Platz hat. Die Staffelung ergibt sich aus dem Aufklappen. Feinjustierung per `--nav-sub-buffer` (px, positiv = später).
+- Nav Sub: Die Liste hat keine Maske mehr (kein `overflow: hidden`), der Blur wird nie abgeschnitten. Noch nicht eingeblendete Punkte sind unsichtbar, nicht klickbar und nicht per Tab erreichbar.
+- `data-nav-sub-in` auf jedem eingeblendeten Unterpunkt ersetzt `data-nav-sub-ready`.
+
+### Embed (in Webflow übernehmen)
+- Feste 15px für Nav-, Footer- und Button-Texte gelten nur noch ab 992 px. Mobil steuert Webflow die Schriftgröße nativ. Siehe `webflow/embed.html`.
+
+---
+
 ## [1.18.0] – 2026-12-20
 
 ### Geändert

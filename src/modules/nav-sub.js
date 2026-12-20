@@ -22,7 +22,7 @@
 
    Zustände (Styling im CSS):
      data-nav-sub-open    → auf dem offenen [data-nav-sub]
-     data-nav-sub-ready   → Höhe aufgeklappt, Unterpunkte blenden ein
+     data-nav-sub-in      → auf jedem Unterpunkt, sobald er einblendet
      data-nav-sub-closing → kurz beim Schließen (Ausblenden)
      data-nav-sub-active  → auf der Liste, solange ein Punkt offen ist
 
@@ -30,6 +30,9 @@
      --nav-sub-height        Auf-/Zuklappen der Höhe in s (Default .5)
      --nav-sub-duration      Drehung des Chevrons (Default .5s)
      --nav-sub-out           Ausblenden beim Schließen in s (Default .25)
+     --nav-sub-buffer        verschiebt den Einblend-Zeitpunkt in px: positiv
+                             = später, negativ = früher (Default 0 = sobald
+                             die halbe Zeile Platz hat)
      --nav-sub-offset        Abstand zwischen Toggle und Unterpunkten
                              (Default 1rem; der Gap des Menüpunkts wird
                              dafür auf 0 gesetzt, damit geschlossen kein
@@ -76,7 +79,7 @@ export function initNavSub() {
       });
     }
 
-    const item = { sub, toggle, list, open: false, timer: null, onEnd: null };
+    const item = { sub, toggle, list, open: false, timer: null, frame: 0, onEnd: null };
     items.push(item);
 
     list.addEventListener("transitionend", (e) => {
@@ -108,12 +111,13 @@ export function initNavSub() {
   const dur = (item, name, fallback) =>
     parseFloat(getComputedStyle(item.sub).getPropertyValue(name)) * 1000 || fallback;
 
-  // Öffnen: erst die Höhe aufklappen, danach blenden die Unterpunkte ein.
-  // Während der Höhen-Animation sind sie unsichtbar, die Maske
-  // (overflow: hidden) fällt mit data-nav-sub-ready weg – der Blur wird
-  // also nie abgeschnitten, und die Punkte darunter rutschen weich nach.
+  // Öffnen: die Höhe klappt weich auf (die Punkte darunter rutschen nach).
+  // Jeder Unterpunkt blendet ein, sobald genug Höhe für ihn da ist –
+  // inklusive Puffer für Hub und Blur. Die Liste hat keine Maske,
+  // der Blur wird also nie abgeschnitten.
   function open(item) {
     clearTimeout(item.timer);
+    cancelAnimationFrame(item.frame);
     item.open = true;
     item.sub.removeAttribute("data-nav-sub-closing");
     item.sub.setAttribute("data-nav-sub-open", "");
@@ -126,16 +130,35 @@ export function initNavSub() {
     const from = list.offsetHeight;
     list.style.height = "auto";
     const to = list.offsetHeight;
+    const kids = Array.from(list.children).map((el) => ({
+      el,
+      // ab hier ist genug Platz: halbe Zeilenhöhe frei (der Rest fällt in
+      // den Abstand zum nächsten Menüpunkt, es gibt keine Maske)
+      at: el.offsetTop - list.offsetTop + el.offsetHeight * 0.5,
+    }));
     list.style.height = from + "px";
     void list.offsetHeight;
     list.style.height = to + "px";
 
+    const buffer = parseFloat(getComputedStyle(item.sub).getPropertyValue("--nav-sub-buffer")) || 0;
+    const reveal = (h) => kids.forEach((k) => {
+      if (h >= Math.min(k.at + buffer, to - 1)) k.el.setAttribute("data-nav-sub-in", "");
+    });
+
+    const step = () => {
+      if (!item.open) return;
+      const h = list.getBoundingClientRect().height;
+      reveal(h);
+      if (h < to - 0.5) item.frame = requestAnimationFrame(step);
+    };
+    item.frame = requestAnimationFrame(step);
+
     const done = () => {
       if (!item.open) return;
+      cancelAnimationFrame(item.frame);
       list.style.height = "auto";
-      item.sub.setAttribute("data-nav-sub-ready", "");
+      reveal(Infinity);
     };
-    // transitionend als Signal, Timer als Sicherheitsnetz
     item.onEnd = done;
     item.timer = setTimeout(done, dur(item, "--nav-sub-height", 500) + 80);
   }
@@ -143,33 +166,35 @@ export function initNavSub() {
   // Schließen: erst die Unterpunkte ausblenden, dann die Höhe zuklappen
   function close(item, instant) {
     clearTimeout(item.timer);
+    cancelAnimationFrame(item.frame);
     item.onEnd = null;
     item.open = false;
     item.sub.removeAttribute("data-nav-sub-open");
     item.toggle.setAttribute("aria-expanded", "false");
     const list = item.list;
+    const shown = Array.from(list.children).filter((el) => el.hasAttribute("data-nav-sub-in"));
     syncActive();
 
+    const collapse = () => {
+      shown.forEach((el) => el.removeAttribute("data-nav-sub-in"));
+      item.sub.removeAttribute("data-nav-sub-closing");
+      list.style.height = list.offsetHeight + "px";
+      void list.offsetHeight;
+      list.style.height = "0px";
+    };
+
     if (instant) {
-      item.sub.removeAttribute("data-nav-sub-ready");
+      shown.forEach((el) => el.removeAttribute("data-nav-sub-in"));
       item.sub.removeAttribute("data-nav-sub-closing");
       list.style.height = "";
       return;
     }
 
-    const collapse = () => {
-      item.sub.removeAttribute("data-nav-sub-ready");
-      list.style.height = list.offsetHeight + "px";
-      void list.offsetHeight;
-      list.style.height = "0px";
-      item.sub.removeAttribute("data-nav-sub-closing");
-    };
-
-    if (item.sub.hasAttribute("data-nav-sub-ready")) {
+    if (shown.length) {
       item.sub.setAttribute("data-nav-sub-closing", "");
       item.timer = setTimeout(collapse, dur(item, "--nav-sub-out", 250));
     } else {
-      collapse(); // noch nicht eingeblendet: direkt zuklappen
+      collapse();
     }
   }
 

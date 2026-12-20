@@ -32,22 +32,24 @@
     row-gap: 0 !important; /* gewinnt gegen Gap aus Kombi-Klassen in Webflow */
   }
 
-  /* Liste: Höhe 0 und Maske, das JS klappt die Höhe auf. Erst danach
-     (data-nav-sub-ready) fällt die Maske weg und die Unterpunkte blenden
-     ein – so schneidet keine harte Kante den Blur */
+  /* Liste: Höhe 0, das JS klappt die Höhe auf. Bewusst ohne Maske
+     (kein overflow: hidden), damit keine harte Kante den Blur schneidet.
+     Unsichtbare Unterpunkte dürfen dabei über die Liste hinausragen */
   [data-nav-sub-list] {
     height: 0;
-    overflow: hidden;
+    overflow: visible;
     justify-content: flex-start;
     transition: height calc(var(--nav-sub-height, 0.5) * 1s) cubic-bezier(0.2, 0.7, 0.2, 1);
   }
-  [data-nav-sub-ready] [data-nav-sub-list] {
-    overflow: visible;
-  }
 
-  /* Unterpunkte unsichtbar, bis die Höhe steht */
+  /* Unterpunkte unsichtbar, bis genug Höhe für sie da ist (data-nav-sub-in) */
   [data-nav-sub-list] > * {
     opacity: 0;
+  }
+  /* Noch nicht eingeblendet: nicht klickbar und nicht per Tab erreichbar
+     (ragen ohne Maske über die Liste in die Punkte darunter) */
+  [data-nav-sub-list] > :not([data-nav-sub-in]) {
+    visibility: hidden;
   }
 
   /* Unterpunkte in natürlicher Höhe: Link-Klassen mit height:100 %
@@ -71,33 +73,15 @@
     transform: rotate(180deg);
   }
 
-  /* Unterpunkte nacheinander einblenden */
-  [data-nav-sub-ready] [data-nav-sub-list] > * {
+  /* Unterpunkt einblenden, sobald genug Höhe für ihn da ist.
+     Die Staffelung ergibt sich aus dem Aufklappen der Höhe */
+  [data-nav-sub-list] > [data-nav-sub-in] {
     animation: bl-nav-sub-in var(--nav-stagger-duration, 1.1s) cubic-bezier(0.2, 0.7, 0.2, 1) both;
-    animation-delay: calc(var(--nav-sub-start, 0.05s) + (var(--nav-sub-i, 1) - 1) * var(--nav-sub-step, 0.06s));
   }
 
   /* Schließen: alle Unterpunkte gemeinsam kurz ausblenden */
-  [data-nav-sub-closing] [data-nav-sub-list] > * {
+  [data-nav-sub-closing] [data-nav-sub-list] > [data-nav-sub-in] {
     animation: bl-nav-sub-out calc(var(--nav-sub-out, 0.25) * 1s) ease both;
-  }
-
-  /* Index je Unterpunkt (Fallback für Browser ohne sibling-index(), bis 12) */
-  [data-nav-sub-list] > :nth-child(1)  { --nav-sub-i: 1; }
-  [data-nav-sub-list] > :nth-child(2)  { --nav-sub-i: 2; }
-  [data-nav-sub-list] > :nth-child(3)  { --nav-sub-i: 3; }
-  [data-nav-sub-list] > :nth-child(4)  { --nav-sub-i: 4; }
-  [data-nav-sub-list] > :nth-child(5)  { --nav-sub-i: 5; }
-  [data-nav-sub-list] > :nth-child(6)  { --nav-sub-i: 6; }
-  [data-nav-sub-list] > :nth-child(7)  { --nav-sub-i: 7; }
-  [data-nav-sub-list] > :nth-child(8)  { --nav-sub-i: 8; }
-  [data-nav-sub-list] > :nth-child(9)  { --nav-sub-i: 9; }
-  [data-nav-sub-list] > :nth-child(10) { --nav-sub-i: 10; }
-  [data-nav-sub-list] > :nth-child(11) { --nav-sub-i: 11; }
-  [data-nav-sub-list] > :nth-child(12) { --nav-sub-i: 12; }
-
-  @supports (width: calc(sibling-index() * 1px)) {
-    [data-nav-sub-list] > * { --nav-sub-i: sibling-index(); }
   }
 
   /* Alle anderen Menüpunkte ausgrauen. Bewusst auf dem Inhalt der

@@ -26,13 +26,16 @@
     font-size: clamp(0.875rem, 1vw, 1rem); /* 14 → 16 */
   }
 
-  .nav-link-txt,
-  .nav-link-txt-transparent,
-  .copy-email-text__wrap,
-  .footer-link,
-  .footer-txt,
-  .button-txt {
-    font-size: clamp(0.9375rem, 0.9vw, 0.9375rem); /* 15px fix */
+  /* Nur Desktop: mobil (unter 992 px) steuert Webflow die Größe nativ */
+  @media screen and (min-width: 992px) {
+    .nav-link-txt,
+    .nav-link-txt-transparent,
+    .copy-email-text__wrap,
+    .footer-link,
+    .footer-txt,
+    .button-txt {
+      font-size: 0.9375rem; /* 15px fix */
+    }
   }
 
   /* Platz für Unterlängen bei SplitText-Masken */
