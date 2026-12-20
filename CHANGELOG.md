@@ -21,7 +21,7 @@ Zum Zurückrollen in Webflow einfach die vorherige Versionsnummer in Head und Fo
 - `data-nav-sub-in` auf jedem eingeblendeten Unterpunkt ersetzt `data-nav-sub-ready`.
 
 ### Embed (in Webflow übernehmen)
-- Feste 15px für Nav-, Footer- und Button-Texte gelten nur noch ab 992 px. Mobil steuert Webflow die Schriftgröße nativ. Siehe `webflow/embed.html`.
+- Feste 15px für die Nav-Link-Texte (`.nav-link-txt`, `.nav-link-txt-transparent`) gelten nur noch ab 992 px, mobil steuert Webflow die Größe nativ. Footer-, Button- und Copy-Email-Texte bleiben überall bei 15px. Siehe `webflow/embed.html`.
 
 ---
 
