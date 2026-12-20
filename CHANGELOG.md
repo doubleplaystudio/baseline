@@ -11,6 +11,15 @@ Zum Zurückrollen in Webflow einfach die vorherige Versionsnummer in Head und Fo
 
 ---
 
+## [1.16.0] – 2026-12-20
+
+### Neu
+- Nav Sub: Unterpunkte im Mobile-Menü (unter 992 px) aufklappen. `data-nav-sub` auf dem Menüpunkt, `data-nav-sub-toggle` auf Text + Chevron, `data-nav-sub-list` auf dem Wrapper der Unterpunkte.
+- Chevron dreht um 180°, alle anderen Menüpunkte werden ausgegraut (`--nav-sub-dim-opacity`), die Unterpunkte blenden im Stil von Nav Stagger ein. Immer nur ein Punkt offen, beim Schließen des Menüs klappt alles zu.
+- Desktop bleibt unverändert (Dropdown on Hover). Ohne Attribute ändert sich nichts.
+
+---
+
 ## [1.15.0] – 2026-12-17
 
 ### Neu

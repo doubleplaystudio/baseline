@@ -16,16 +16,16 @@ Diese Single Source of Truth wird per jsDelivr in jedes Projekt geladen. Jedes P
 
 ```html
 <!-- Head -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/doubleplaystudio/baseline@1.15.0/dist/baseline.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/doubleplaystudio/baseline@1.16.0/dist/baseline.min.css">
 
 <!-- Footer, nach allen Libraries -->
-<script src="https://cdn.jsdelivr.net/gh/doubleplaystudio/baseline@1.15.0/dist/baseline.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/doubleplaystudio/baseline@1.16.0/dist/baseline.min.js"></script>
 ```
 
 **Module abschalten:** Bringt ein Projekt eine eigene Variante mit denselben Attributen mit (z. B. einen eigenen Counter), schaltet `data-skip` auf dem Script-Tag die Baseline-Module ab. Namen wie in der `modules`-Liste in `src/index.js`, plus `lenis`:
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/doubleplaystudio/baseline@1.15.0/dist/baseline.min.js" data-skip="reveal, counter"></script>
+<script src="https://cdn.jsdelivr.net/gh/doubleplaystudio/baseline@1.16.0/dist/baseline.min.js" data-skip="reveal, counter"></script>
 ```
 
 > **Immer eine feste Version angeben** (`@1.0.0`), niemals `@latest` oder `@main`. Sonst kann ein Update für Projekt C unbemerkt Projekt A verändern.
@@ -93,10 +93,23 @@ Projekt-Code, der auf den Preloader warten muss: `window.Baseline.preloaderLeavi
 | Accordion | `data-accordion` (`="single"`), `data-accordion-item`, `-trigger`, `-content` | `accordion.js` |
 | Nav Stagger | `data-nav-stagger` auf der Liste der Menüpunkte | nur CSS: `css/modules/nav-stagger.css` |
 | Nav Hide | `data-nav-hide` (Nav), `data-nav-hide-zone` (Section), optional `data-nav-hide-offset`, `data-nav-hide-threshold` | `nav-hide.js` |
+| Nav Sub | `data-nav-sub`, `data-nav-sub-toggle`, `data-nav-sub-list`, optional `data-nav-sub-icon` | `nav-sub.js` |
 
 **Mobile-Menü (unter 992 px):** immer bildschirmhoch (`100dvh`, Fallback `100svh`) (minus Leiste, über `--nav-bar-h`), scrollt bei langen Menüs in sich, die Seite dahinter bleibt stehen (auch mit Lenis). Nach dem Schließen misst die Nav ihren Zustand neu, z. B. transparent über der Hero. `<html>` trägt `data-nav-menu-open`, solange das Menü offen ist – gut für eigene Einblend-Animationen der Menüpunkte.
 
 **Menüpunkte nacheinander einblenden:** `data-nav-stagger` auf die Liste der Menüpunkte setzen (z. B. `.nav-items-list`). Unter 992 px blenden die direkten Kinder beim Öffnen weich mit Blur nacheinander ein. Funktioniert mit dem Baseline Nav Theme und mit der normalen Webflow Navbar (die setzt `data-nav-menu-open` auf `.w-nav-menu`). Timing per `--nav-stagger-start`, `--nav-stagger-step`, `--nav-stagger-duration`.
+
+**Unterpunkte im Mobile-Menü aufklappen:** Desktop bleibt beim Dropdown on Hover. Unter 992 px klappt ein Menüpunkt seine Unterpunkte als Text-Links direkt darunter auf: Chevron dreht um 180°, alle anderen Menüpunkte werden ausgegraut, die Unterpunkte blenden im selben Stil ein wie Nav Stagger. Immer nur ein Punkt offen, zweiter Klick schließt, beim Schließen des Menüs klappt alles zu.
+
+```
+[data-nav-stagger]                → Liste der Menüpunkte
+  [data-nav-sub]                  → Menüpunkt mit Unterpunkten (z. B. li)
+    [data-nav-sub-toggle]         → Text + Chevron (Link oder Div)
+      [data-nav-sub-icon]         → Chevron (optional, sonst letztes img/svg im Toggle)
+    [data-nav-sub-list]           → Wrapper, je Unterpunkt ein direktes Kind
+```
+
+Zustände: `data-nav-sub-open` (offener Punkt), `data-nav-sub-active` (Liste). Anpassen: `--nav-sub-duration` (Default `.5s`), `--nav-sub-dim-opacity` (Default `.35`), `--nav-sub-start`, `--nav-sub-step`. Toggle bekommt `aria-expanded` / `aria-controls`, Divs zusätzlich Tastatur-Bedienung.
 
 **Seite abdunkeln bei offenem Dropdown:** leeren Div mit `data-nav-dim` als **erstes Kind** von `[data-nav]` anlegen. Er liegt unter der Leiste und über der Seite und blendet ein, solange ein `data-nav-dropdown` offen ist. `data-nav-dim="menu"` dunkelt zusätzlich beim Mobile-Menü ab. Stärke/Farbe: `--nav-dim-color` (Default `rgba(0,0,0,.4)`). Im Designer darf der Div Höhe 0 haben, live wird er trotzdem bildschirmfüllend. Für eigene Effekte setzt Baseline außerdem `data-nav-dropdown-open` / `data-nav-menu-open` auf `<html>`.
 
