@@ -45,6 +45,7 @@ import { initPageTransition } from "./modules/page-transition.js";
 import { initDraggableMarquee } from "./modules/marquee.js";
 import { initBouncyContentTabs } from "./modules/bouncy-tabs.js";
 import { initAccordion } from "./modules/accordion.js";
+import { initLineBreaks } from "./modules/line-breaks.js";
 
 
 // Muss beim Laden gelesen werden, später ist document.currentScript null
@@ -93,6 +94,7 @@ function setup() {
    Module, die ein Projekt nicht braucht, einfach auskommentieren.
 ----------------------------------------------------- */
 const modules = [
+  ["line-breaks",      initLineBreaks],       // zuerst: Leerzeichen vor dem Splitten (reveal, fit-text)
   ["nav-underline",    initNavUnderline],
   ["nav-theme",        initNavTheme],
   ["nav-hide",         initNavHide],

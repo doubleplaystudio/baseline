@@ -1,0 +1,17 @@
+/* =====================================================
+   Line Breaks – Umbrüche nur auf Desktop
+   JS: modules/line-breaks.js
+   ===================================================== */
+
+@media screen and (max-width: 767px) {
+  /* Shift + Enter (<br>) auf Mobile ausblenden */
+  [data-br-desktop] br:not([data-keep-br] br) {
+    display: none;
+  }
+
+  /* Eigener Umbruch nur auf Mobile: Span um das erste Wort der neuen Zeile */
+  .br-mobile::before {
+    content: "\A";
+    white-space: pre;
+  }
+}

@@ -16,16 +16,16 @@ Diese Single Source of Truth wird per jsDelivr in jedes Projekt geladen. Jedes P
 
 ```html
 <!-- Head -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/doubleplaystudio/baseline@1.21.0/dist/baseline.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/doubleplaystudio/baseline@1.22.0/dist/baseline.min.css">
 
 <!-- Footer, nach allen Libraries -->
-<script src="https://cdn.jsdelivr.net/gh/doubleplaystudio/baseline@1.21.0/dist/baseline.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/doubleplaystudio/baseline@1.22.0/dist/baseline.min.js"></script>
 ```
 
 **Module abschalten:** Bringt ein Projekt eine eigene Variante mit denselben Attributen mit (z. B. einen eigenen Counter), schaltet `data-skip` auf dem Script-Tag die Baseline-Module ab. Namen wie in der `modules`-Liste in `src/index.js`, plus `lenis`:
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/doubleplaystudio/baseline@1.21.0/dist/baseline.min.js" data-skip="reveal, counter"></script>
+<script src="https://cdn.jsdelivr.net/gh/doubleplaystudio/baseline@1.22.0/dist/baseline.min.js" data-skip="reveal, counter"></script>
 ```
 
 > **Immer eine feste Version angeben** (`@1.0.0`), niemals `@latest` oder `@main`. Sonst kann ein Update für Projekt C unbemerkt Projekt A verändern.
@@ -85,6 +85,7 @@ Projekt-Code, der auf den Preloader warten muss: `window.Baseline.preloaderLeavi
 | Jahr | `id="year"` | `footer-year.js` |
 | Modal | `data-modal-target`, `data-modal-name`, `data-modal-group-status`, `data-modal-close` | `modal.js` |
 | Fit Text | `data-fit-text`, optional `data-fit-min`, `data-fit-max` (px) | `fit-text.js` |
+| Line Breaks | `data-br-desktop` (body/Wrapper), `data-keep-br`, Klasse `.br-mobile` | `line-breaks.js` |
 | Preloader | `data-load-wrap`, `-container`, `-bg`, `-progress`, `-logo`, `-text`, `-reset`, `-mode="custom"`, `-timeout` | `preloader.js` |
 | Copy Email | `.copy-email-button`, `data-copy-email`, `data-copy-email-element` | `copy-email.js` |
 | Page Transition | `.page-transition`, optional `data-no-transition` auf Links | `page-transition.js` |
@@ -149,6 +150,16 @@ Offenes Dropdown/Mobile-Menü und Tastatur-Fokus halten die Nav immer eingeblend
 | Frage (Heading) | `itemprop="name"` |
 | Antwort-Wrapper | `itemscope`, `itemprop="acceptedAnswer"`, `itemtype="https://schema.org/Answer"` |
 | Rich Text der Antwort | `itemprop="text"` |
+
+**Umbrüche Desktop / Mobile:** `data-br-desktop` auf `<body>` (oder einem Wrapper). Danach gilt:
+
+| Was | Desktop | Mobile (bis 767 px) |
+|---|---|---|
+| Shift + Enter (`<br>`) | Umbruch | kein Umbruch, Wörter bleiben durch ein Leerzeichen getrennt |
+| Span mit Klasse `br-mobile` um das erste Wort der neuen Zeile | kein Umbruch | Umbruch |
+| `<br>` in einem Element mit `data-keep-br` (z. B. Adresse) | Umbruch | Umbruch |
+
+`.br-mobile` funktioniert auch ohne `data-br-desktop`.
 
 Attribute ohne Wert (`underline`, `animate-stroke`) funktionieren auch mit dem alten `="true"`.
 

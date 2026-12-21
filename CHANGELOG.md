@@ -13,6 +13,17 @@ Zum Zurückrollen in Webflow einfach die vorherige Versionsnummer in Head und Fo
 
 ---
 
+## [1.22.0] – 2026-12-21
+
+### Neu
+- Modul **Line Breaks**: Umbrüche getrennt für Desktop und Mobile
+  - `data-br-desktop` auf `<body>` oder einem Wrapper: Shift + Enter (`<br>`) bricht nur auf Desktop um, auf Mobile (bis 767 px) nicht. Ein Leerzeichen neben jedem `<br>` verhindert, dass die Wörter auf Mobile zusammenkleben
+  - `data-keep-br` als Ausnahme, z. B. für Adressen: `<br>` darin bleibt überall
+  - Klasse `br-mobile` auf einem Span: Umbruch nur auf Mobile, vor dem Span (Klasse statt Attribut, weil Spans im Webflow-Text keine Attribute bekommen)
+- Ohne `data-br-desktop` ändert sich nichts.
+
+---
+
 ## [1.21.0] – 2026-12-20
 
 ### Neu

@@ -31,6 +31,7 @@
 @import "./modules/bouncy-tabs.css";
 @import "./modules/accordion.css";
 @import "./modules/fit-text.css";
+@import "./modules/line-breaks.css";
 
 /* 3. Vendor-Overrides */
 @import "./vendor/swiper.css";
