@@ -13,6 +13,15 @@ Zum Zurückrollen in Webflow einfach die vorherige Versionsnummer in Head und Fo
 
 ---
 
+## [1.23.0] – 2026-12-22
+
+### Neu
+- Nav Hide: `data-nav-hide-zone` funktioniert jetzt auch ohne `data-nav-hide` auf der Nav (dann reicht `data-nav`). Damit kann die Nav ein Symbol sein: Seiten mit Zone blenden sie dort aus, alle anderen Seiten bleiben unberührt.
+- `data-nav-hide="zone"`: nie nach Scrollrichtung ausblenden, nur in Zonen.
+- Seiten mit `data-nav-hide` auf der Nav verhalten sich wie bisher.
+
+---
+
 ## [1.22.0] – 2026-12-21
 
 ### Neu

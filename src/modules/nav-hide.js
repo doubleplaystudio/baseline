@@ -6,15 +6,18 @@
    1. In bestimmten Sections (Zonen)
       Solange eine Section mit [data-nav-hide-zone] hinter der Nav
       liegt, ist die Nav ausgeblendet; danach kommt sie zurück.
-        data-nav-hide         → auf dem Nav-Wrapper (Modul aktiv)
         data-nav-hide-zone    → auf jeder Section, in der die Nav
                                 verschwinden soll
+      Auf der Nav reicht data-nav (kein data-nav-hide nötig). So kann
+      die Nav ein Symbol sein: Seiten ohne Zone bleiben unberührt.
       Gibt es Zonen auf der Seite, gilt nur dieses Verhalten.
 
-   2. Nach Scrollrichtung (Seiten ohne Zonen)
-      Runterscrollen → Nav raus, Hochscrollen → Nav rein.
+   2. Nach Scrollrichtung
+      data-nav-hide auf dem Nav-Wrapper: Runterscrollen → Nav raus,
+      Hochscrollen → Nav rein (nur auf Seiten ohne Zone).
       Ganz oben auf der Seite ist sie immer sichtbar.
-      Beides kombinieren: data-nav-hide="scroll" auf dem Nav-Wrapper.
+      data-nav-hide="scroll" → immer nach Scrollrichtung, auch mit Zonen
+      data-nav-hide="zone"   → nie nach Scrollrichtung, nur Zonen
 
    Optionen (auf dem Nav-Wrapper, nur für die Scrollrichtung):
      data-nav-hide-offset="120"    → optional: erst ab so vielen px
@@ -28,7 +31,8 @@
    offen ist (data-nav-open, html[data-nav-menu-open]) und wenn ein
    Element in der Nav per Tastatur den Fokus bekommt.
 
-   Zustand: data-nav-hidden auf dem Nav-Wrapper (Styling im CSS).
+   Zustand: data-nav-hide-on (Modul aktiv) und data-nav-hidden auf dem
+   Nav-Wrapper (Styling im CSS).
    Dauer/Kurve: --nav-hide-duration, --nav-hide-ease
    Von außen steuern (z. B. eigener Code):
      window.Baseline.navHide()   window.Baseline.navShow()
@@ -37,10 +41,16 @@
    ===================================================== */
 
 export function initNavHide() {
-  const nav = document.querySelector("[data-nav-hide]");
-  if (!nav) return;
   const zones = Array.from(document.querySelectorAll("[data-nav-hide-zone]"));
-  const byScroll = !zones.length || nav.getAttribute("data-nav-hide") === "scroll";
+  // Zonen allein reichen: dann genügt [data-nav] auf der Nav (Nav-Symbol
+  // braucht kein data-nav-hide, Seiten ohne Zone bleiben unberührt).
+  const nav = document.querySelector("[data-nav-hide]") ||
+              (zones.length ? document.querySelector("[data-nav]") : null);
+  if (!nav) return;
+  const mode = nav.getAttribute("data-nav-hide");          // null = nicht gesetzt
+  const byScroll = mode === "scroll" || (mode !== null && mode !== "zone" && !zones.length);
+  if (!byScroll && !zones.length) return;                  // nichts zu tun auf dieser Seite
+  nav.setAttribute("data-nav-hide-on", "");                // aktiviert Transition/Styles
 
   const num = (name, fallback) => {
     const v = parseFloat(nav.getAttribute(name));
