@@ -16,16 +16,16 @@ Diese Single Source of Truth wird per jsDelivr in jedes Projekt geladen. Jedes P
 
 ```html
 <!-- Head -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/doubleplaystudio/baseline@1.25.1/dist/baseline.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/doubleplaystudio/baseline@1.25.2/dist/baseline.min.css">
 
 <!-- Footer, nach allen Libraries -->
-<script src="https://cdn.jsdelivr.net/gh/doubleplaystudio/baseline@1.25.1/dist/baseline.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/doubleplaystudio/baseline@1.25.2/dist/baseline.min.js"></script>
 ```
 
 **Module abschalten:** Bringt ein Projekt eine eigene Variante mit denselben Attributen mit (z. B. einen eigenen Counter), schaltet `data-skip` auf dem Script-Tag die Baseline-Module ab. Namen wie in der `modules`-Liste in `src/index.js`, plus `lenis`:
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/doubleplaystudio/baseline@1.25.1/dist/baseline.min.js" data-skip="reveal, counter"></script>
+<script src="https://cdn.jsdelivr.net/gh/doubleplaystudio/baseline@1.25.2/dist/baseline.min.js" data-skip="reveal, counter"></script>
 ```
 
 > **Immer eine feste Version angeben** (`@1.0.0`), niemals `@latest` oder `@main`. Sonst kann ein Update für Projekt C unbemerkt Projekt A verändern.
@@ -56,7 +56,7 @@ Ohne Preloader auf der Seite verhält sich `trigger="preloader"` wie `load`.
 
 Projekt-Code, der auf den Preloader warten muss: `window.Baseline.preloaderLeaving` (Promise) oder das Event `baseline:preloader-leaving` auf `document`.
 
-**Preloader nur beim ersten Aufruf:** Der Loader läuft einmal pro Browser-Sitzung. Auf jeder weiteren Seite und nach einem Reload wird er übersprungen, alles mit `trigger="preloader"` startet dann sofort. Neuer Tab oder Browser neu geöffnet zählt wieder als erster Aufruf. Beim Überspringen gibt Baseline das Scrollen frei, auch wenn das Projekt es für die Dauer des Loaders sperrt (`overflow: hidden` auf html/body, `lenis.stop()`). Soll er bei jedem Aufruf laufen: `data-load-always` auf `[data-load-wrap]`. Eigene Loader (`data-load-mode="custom"`) können den Status über `window.Baseline.preloaderSeen` abfragen.
+**Preloader nur beim ersten Aufruf:** Der Loader läuft einmal pro Browser-Sitzung. Auf jeder weiteren Seite und nach einem Reload wird er übersprungen, alles mit `trigger="preloader"` startet dann sofort. Neuer Tab oder Browser neu geöffnet zählt wieder als erster Aufruf. Beim Überspringen – und wenn der Preloader per Webflow-Property ausgeblendet ist – gibt Baseline das Scrollen frei, auch wenn das Projekt es für die Dauer des Loaders sperrt (`overflow: hidden` auf html/body, `lenis.stop()`). Soll er bei jedem Aufruf laufen: `data-load-always` auf `[data-load-wrap]`. Eigene Loader (`data-load-mode="custom"`) können den Status über `window.Baseline.preloaderSeen` abfragen.
 
 **Eigener Loader statt Baseline-Animation** (z. B. Lottie): `data-load-mode="custom"` auf `[data-load-wrap]` setzen. Baseline spielt dann nichts ab, der Projekt-Code ruft `window.Baseline.preloaderDone()` auf, sobald der Loader rausfährt. Dauert der Loader länger als 8 s, zusätzlich `data-load-timeout="12000"` (ms) setzen.
 

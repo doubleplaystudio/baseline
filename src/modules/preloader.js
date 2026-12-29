@@ -24,7 +24,9 @@
      weiteren Seite – auch nach Reload – wird er übersprungen:
      Wrapper bleibt versteckt, trigger="preloader" startet sofort.
      Neuer Tab oder Browser neu geöffnet = wieder erster Aufruf.
-     Beim Überspringen gibt Baseline das Scrollen frei: Sperren, die
+     Beim Überspringen – und wenn gar kein Preloader im DOM ist,
+     z. B. per Webflow-Property ausgeblendet – gibt Baseline das
+     Scrollen frei: Sperren, die
      sonst erst am Ende des Loaders gelöst würden (overflow: hidden auf
      html/body, z. B. aus einer Webflow-Interaction, oder lenis.stop()),
      werden aufgehoben – sofort, nach dem Window-Load und kurz danach,
@@ -86,7 +88,13 @@ function markSeen() {
 
 export function initLogoRevealLoader() {
   const wrap = document.querySelector("[data-load-wrap]");
-  if (!wrap) return;
+  // Kein Preloader auf der Seite (z. B. per Webflow-Property auf hidden:
+  // Webflow entfernt ihn dann ganz aus dem DOM). Sperren, die auf das
+  // Loader-Ende warten, würden nie gelöst → Scrollen freigeben.
+  if (!wrap) {
+    releaseScrollRepeatedly();
+    return;
+  }
 
   const seen = wasSeen();
   window.Baseline = window.Baseline || {};

@@ -13,6 +13,13 @@ Zum Zurückrollen in Webflow einfach die vorherige Versionsnummer in Head und Fo
 
 ---
 
+## [1.25.2] – 2026-12-29
+
+### Fix
+- Preloader per Webflow-Property ausgeblendet (Webflow entfernt ihn dann komplett aus dem DOM): Die Seite ließ sich beim ersten Laden nicht scrollen, weil Scroll-Sperren, die auf das Loader-Ende warten, nie gelöst wurden. Baseline gibt das Scrollen jetzt auch frei, wenn kein `[data-load-wrap]` auf der Seite ist – wie beim Überspringen.
+
+---
+
 ## [1.25.1] – 2026-12-29
 
 ### Fix
