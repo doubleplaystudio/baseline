@@ -13,7 +13,7 @@ Zum Zurückrollen in Webflow einfach die vorherige Versionsnummer in Head und Fo
 
 ---
 
-## [1.24.1] – 2026-12-29
+## [1.25.1] – 2026-12-29
 
 ### Fix
 - Preloader übersprungen (ab dem zweiten Aufruf): Die Seite ließ sich nicht scrollen, wenn das Projekt das Scrollen während des Loaders sperrt (z. B. `overflow: hidden` per Webflow-Interaction oder `lenis.stop()`) und erst am Loader-Ende wieder freigibt. Baseline löst diese Sperren jetzt beim Überspringen selbst – sofort, nach dem Window-Load und kurz danach.
