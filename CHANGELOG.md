@@ -13,6 +13,18 @@ Zum Zurückrollen in Webflow einfach die vorherige Versionsnummer in Head und Fo
 
 ---
 
+## [1.25.0] – 2026-12-29
+
+### Neu
+- Stroke: `animate-stroke` reagiert jetzt auf `trigger="load"` und `trigger="preloader"`, auf dem Element oder einem Parent, genau wie Reveal. Vorher startete die Linie immer beim Scrollen und lief in der Hero unsichtbar hinter dem Preloader ab.
+- Stroke: optional `data-delay="0.2"` (Sekunden), auch beim Scrollen.
+
+### Geändert
+- Linien in einer Section, die schon `trigger="load"` oder `trigger="preloader"` hat, starten jetzt mit diesem Trigger statt beim Scrollen. Für den alten Ablauf `trigger="scroll"` auf die Linie setzen.
+- Intern: Trigger-Logik liegt gemeinsam in `core/trigger.js`. Reveal verhält sich unverändert.
+
+---
+
 ## [1.24.0] – 2026-12-29
 
 ### Geändert

@@ -29,11 +29,11 @@
    ===================================================== */
 
 import { REVEAL_SELECTOR } from "../core/constants.js";
-import { preloaderLeaving, signalPreloaderLeaving } from "../core/signals.js";
+import { signalPreloaderLeaving } from "../core/signals.js";
+import { getTrigger, playAfterPreloader } from "../core/trigger.js";
 
 const revealConfig = {
   start: "clamp(top 85%)",   // Scroll-Startpunkt
-  preloaderTimeout: 8000,    // Sicherheitsnetz, falls der Preloader hängt (data-load-timeout)
   letter: { duration: 0.6, each: 0.02, maxStagger: 0.6, ease: "power3.out" },
   lines:  { duration: 0.8, stagger: 0.08, ease: "expo.out" },
   block:  { duration: 0.6, ease: "power3.out" },
@@ -46,21 +46,9 @@ export function initReveal() {
   // Reduced Motion: CSS blendet alles ein, keine Animation
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  // Kein Preloader auf der Seite → trigger="preloader" verhält sich wie "load"
-  const loadWrap = document.querySelector("[data-load-wrap]");
-  if (!loadWrap) signalPreloaderLeaving();
-
-  // Sicherheitsnetz: per data-load-timeout auf dem Wrapper überschreibbar
-  const preloaderTimeout =
-    parseInt(loadWrap && loadWrap.getAttribute("data-load-timeout"), 10) ||
-    revealConfig.preloaderTimeout;
-
-  // Trigger vom Element oder nächsten Parent lesen
-  const getTrigger = (el) => {
-    const host = el.closest("[trigger]");
-    const value = host ? host.getAttribute("trigger") : "";
-    return value === "load" || value === "preloader" ? value : "scroll";
-  };
+  // Kein Preloader auf der Seite: Signal sofort senden, auch für Projekt-Code,
+  // der auf window.Baseline.preloaderLeaving wartet
+  if (!document.querySelector("[data-load-wrap]")) signalPreloaderLeaving();
 
   // Timeline passend zum Trigger erzeugen
   const revealTimeline = (el) => {
@@ -73,17 +61,7 @@ export function initReveal() {
 
     if (trigger === "preloader") {
       const tl = gsap.timeline({ delay, paused: true });
-      // Starten bzw. fortsetzen, solange nicht fertig.
-      // Nach einem Re-Split (Resize, Font-Load, Fit Text) übernimmt SplitText
-      // den bisherigen Fortschritt auf die neue, pausierte Timeline –
-      // die muss dann an dieser Stelle weiterlaufen, nicht bei 0 hängen bleiben.
-      const start = () => {
-        const p = tl.progress();
-        if (p === 0) tl.restart(true); // true = Delay behalten
-        else if (p < 1) tl.play();
-      };
-      preloaderLeaving.then(start);
-      setTimeout(start, preloaderTimeout);
+      playAfterPreloader(tl);
       return tl;
     }
 

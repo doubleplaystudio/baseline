@@ -16,16 +16,16 @@ Diese Single Source of Truth wird per jsDelivr in jedes Projekt geladen. Jedes P
 
 ```html
 <!-- Head -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/doubleplaystudio/baseline@1.24.0/dist/baseline.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/doubleplaystudio/baseline@1.25.0/dist/baseline.min.css">
 
 <!-- Footer, nach allen Libraries -->
-<script src="https://cdn.jsdelivr.net/gh/doubleplaystudio/baseline@1.24.0/dist/baseline.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/doubleplaystudio/baseline@1.25.0/dist/baseline.min.js"></script>
 ```
 
 **Module abschalten:** Bringt ein Projekt eine eigene Variante mit denselben Attributen mit (z. B. einen eigenen Counter), schaltet `data-skip` auf dem Script-Tag die Baseline-Module ab. Namen wie in der `modules`-Liste in `src/index.js`, plus `lenis`:
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/doubleplaystudio/baseline@1.24.0/dist/baseline.min.js" data-skip="reveal, counter"></script>
+<script src="https://cdn.jsdelivr.net/gh/doubleplaystudio/baseline@1.25.0/dist/baseline.min.js" data-skip="reveal, counter"></script>
 ```
 
 > **Immer eine feste Version angeben** (`@1.0.0`), niemals `@latest` oder `@main`. Sonst kann ein Update für Projekt C unbemerkt Projekt A verändern.
@@ -78,7 +78,7 @@ Projekt-Code, der auf den Preloader warten muss: `window.Baseline.preloaderLeavi
 | Footer Underline | `underline` auf `.footer-link` | `footer-underline.js` |
 | Nav Theme | `data-nav`, `data-nav-bar`, `data-nav-fg`, `data-nav-dropdown`, `data-nav-transparent`, `data-nav-dark`, `data-nav-color`, `data-nav-bg="#ffffff"`, `data-nav-dim` | `nav-theme.js` |
 | Counter | `counter="true"`, `data-count`, `counter-delay`, `counter-trigger="load"`, `counter-tip="true"` | `counter.js` |
-| Stroke | `animate-stroke` | `stroke.js` |
+| Stroke | `animate-stroke`, optional `trigger="load"` / `trigger="preloader"` (auch auf einem Parent), `data-delay` | `stroke.js` |
 | Tab Checkbox | Checkbox in `.tab-item` | `tab-checkbox.js` |
 | Forms | `data-form-validate`, `data-validate`, `data-radiocheck-group`, `data-submit` | `forms.js` |
 | Live-Uhr | `data-current-time="Europe/Berlin"` + `-hours`, `-minutes`, `-seconds`, `-timezone` | `current-time.js` |
@@ -176,7 +176,8 @@ src/
 ├── index.js            ← Setup, Imports, Boot (modules-Liste)
 ├── core/
 │   ├── utils.js        ← onReady, run (Fehler-Isolation)
-│   ├── signals.js      ← Signale zwischen Modulen (Preloader → Reveal)
+│   ├── signals.js      ← Signale zwischen Modulen (Preloader → Reveal, Stroke)
+│   ├── trigger.js      ← trigger="load" / "preloader" für Reveal und Stroke
 │   └── constants.js
 ├── modules/            ← ein Modul = eine Datei
 └── css/

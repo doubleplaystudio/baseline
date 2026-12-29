@@ -6,9 +6,10 @@
      - Gesendet von: modules/preloader.js
                      oder Projekt-Code via window.Baseline.preloaderDone()
                      (bei data-load-mode="custom")
-     - Genutzt von:  modules/reveal.js (trigger="preloader")
-     Gibt es auf der Seite keinen Preloader, löst reveal.js
-     das Signal selbst sofort aus.
+     - Genutzt von:  core/trigger.js (trigger="preloader" in
+                     modules/reveal.js und modules/stroke.js)
+     Gibt es auf der Seite keinen Preloader, lösen reveal.js
+     bzw. trigger.js das Signal selbst sofort aus.
      Nach außen: window.Baseline.preloaderLeaving (Promise) und
      das Event "baseline:preloader-leaving" auf document.
    ===================================================== */

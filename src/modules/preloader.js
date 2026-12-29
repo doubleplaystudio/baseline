@@ -17,7 +17,7 @@
                                 der Loader rausfährt.
      data-load-timeout="10000" → optional: Sicherheitsnetz in ms, nach dem
                                 trigger="preloader" spätestens startet
-                                (Default 8000, siehe reveal.js)
+                                (Default 8000, siehe core/trigger.js)
 
    Nur beim ersten Seitenaufruf:
      Der Loader läuft einmal pro Browser-Sitzung (Tab). Auf jeder
@@ -30,7 +30,7 @@
      window.Baseline.preloaderSeen).
 
    Signal: Sobald der Hintergrund rausfährt, startet alles mit
-   trigger="preloader" (siehe reveal.js, core/signals.js).
+   trigger="preloader" (siehe core/trigger.js, core/signals.js).
    CSS: css/base.css (Loader)
    ===================================================== */
 
