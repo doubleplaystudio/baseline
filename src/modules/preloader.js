@@ -24,6 +24,11 @@
      weiteren Seite – auch nach Reload – wird er übersprungen:
      Wrapper bleibt versteckt, trigger="preloader" startet sofort.
      Neuer Tab oder Browser neu geöffnet = wieder erster Aufruf.
+     Beim Überspringen gibt Baseline das Scrollen frei: Sperren, die
+     sonst erst am Ende des Loaders gelöst würden (overflow: hidden auf
+     html/body, z. B. aus einer Webflow-Interaction, oder lenis.stop()),
+     werden aufgehoben – sofort, nach dem Window-Load und kurz danach,
+     damit auch spät startende Interactions erfasst werden.
      data-load-always       → auf dem Wrapper: Loader bei jedem Aufruf
      Gilt nur für die Baseline-Animation, nicht für data-load-mode="custom"
      (dort entscheidet der Projekt-Code, Status über
@@ -48,6 +53,29 @@ function wasSeen() {
   }
 }
 
+// Scroll-Sperren lösen, die ein Projekt für die Dauer des Loaders setzt
+function releaseScroll() {
+  [document.documentElement, document.body].forEach((el) => {
+    if (!el) return;
+    if (el.style.overflow === "hidden") el.style.removeProperty("overflow");
+    if (el.style.overflowY === "hidden") el.style.removeProperty("overflow-y");
+  });
+  // Mobile-Menü offen? Dann bleibt die Seite bewusst gesperrt (nav-theme.js)
+  if (document.documentElement.hasAttribute("data-nav-menu-open")) return;
+  const lenis = window.lenis || window.__lenis;
+  if (lenis && lenis.isStopped !== false && lenis.start) lenis.start();
+}
+
+function releaseScrollRepeatedly() {
+  releaseScroll();
+  const later = () => {
+    releaseScroll();
+    setTimeout(releaseScroll, 500);
+  };
+  if (document.readyState === "complete") later();
+  else window.addEventListener("load", later, { once: true });
+}
+
 function markSeen() {
   try {
     sessionStorage.setItem(SEEN_KEY, "1");
@@ -70,6 +98,7 @@ export function initLogoRevealLoader() {
   if (seen && !wrap.hasAttribute("data-load-always")) {
     wrap.style.display = "none";
     signalPreloaderLeaving();
+    releaseScrollRepeatedly();
     return;
   }
   markSeen();
