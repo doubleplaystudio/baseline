@@ -13,6 +13,17 @@ Zum Zurückrollen in Webflow einfach die vorherige Versionsnummer in Head und Fo
 
 ---
 
+## [1.24.0] – 2026-12-29
+
+### Geändert
+- Preloader läuft nur noch beim ersten Seitenaufruf einer Browser-Sitzung. Auf weiteren Seiten und nach einem Reload wird er übersprungen, `trigger="preloader"` startet sofort. Neuer Tab = neue Sitzung.
+
+### Neu
+- `data-load-always` auf `[data-load-wrap]`: Loader wie bisher bei jedem Aufruf.
+- `window.Baseline.preloaderSeen` (true/false) für eigene Loader mit `data-load-mode="custom"`.
+
+---
+
 ## [1.23.0] – 2026-12-22
 
 ### Neu

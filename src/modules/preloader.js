@@ -19,6 +19,16 @@
                                 trigger="preloader" spätestens startet
                                 (Default 8000, siehe reveal.js)
 
+   Nur beim ersten Seitenaufruf:
+     Der Loader läuft einmal pro Browser-Sitzung (Tab). Auf jeder
+     weiteren Seite – auch nach Reload – wird er übersprungen:
+     Wrapper bleibt versteckt, trigger="preloader" startet sofort.
+     Neuer Tab oder Browser neu geöffnet = wieder erster Aufruf.
+     data-load-always       → auf dem Wrapper: Loader bei jedem Aufruf
+     Gilt nur für die Baseline-Animation, nicht für data-load-mode="custom"
+     (dort entscheidet der Projekt-Code, Status über
+     window.Baseline.preloaderSeen).
+
    Signal: Sobald der Hintergrund rausfährt, startet alles mit
    trigger="preloader" (siehe reveal.js, core/signals.js).
    CSS: css/base.css (Loader)
@@ -26,10 +36,43 @@
 
 import { signalPreloaderLeaving } from "../core/signals.js";
 
+const SEEN_KEY = "baseline:preloader-seen";
+
+// sessionStorage kann blockiert sein (Privatmodus, Cookie-Sperre) → dann
+// gilt jeder Aufruf als erster und der Loader läuft wie bisher
+function wasSeen() {
+  try {
+    return sessionStorage.getItem(SEEN_KEY) === "1";
+  } catch (e) {
+    return false;
+  }
+}
+
+function markSeen() {
+  try {
+    sessionStorage.setItem(SEEN_KEY, "1");
+  } catch (e) {
+    /* ignorieren */
+  }
+}
+
 export function initLogoRevealLoader() {
   const wrap = document.querySelector("[data-load-wrap]");
   if (!wrap) return;
+
+  const seen = wasSeen();
+  window.Baseline = window.Baseline || {};
+  window.Baseline.preloaderSeen = seen;
+
   if (wrap.getAttribute("data-load-mode") === "custom") return; // Projekt-Code übernimmt
+
+  // Schon gesehen: Loader überspringen, Seite sofort freigeben
+  if (seen && !wrap.hasAttribute("data-load-always")) {
+    wrap.style.display = "none";
+    signalPreloaderLeaving();
+    return;
+  }
+  markSeen();
 
   CustomEase.create("loader", "0.65, 0.01, 0.05, 0.99");
 
