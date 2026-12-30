@@ -1,0 +1,13 @@
+/* =====================================================
+   Marquee – keine Auswahl beim Ziehen
+   Sonst markiert der Browser Texte und Bilder blau.
+   JS: modules/marquee.js
+   ===================================================== */
+
+[data-draggable-marquee-init] {
+  -webkit-user-select: none;
+  user-select: none;
+}
+[data-draggable-marquee-init] :is(img, a) {
+  -webkit-user-drag: none;
+}

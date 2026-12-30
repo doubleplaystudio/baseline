@@ -13,6 +13,13 @@ Zum Zurückrollen in Webflow einfach die vorherige Versionsnummer in Head und Fo
 
 ---
 
+## [1.25.3] – 2026-12-30
+
+### Fix
+- Marquee: Beim Ziehen werden Texte und Bilder nicht mehr blau markiert, und der Browser zieht keine Bilder oder Links mehr mit.
+
+---
+
 ## [1.25.2] – 2026-12-29
 
 ### Fix

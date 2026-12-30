@@ -11,7 +11,8 @@
      data-sensitivity="0.01"            → Reaktion auf Drag-Tempo
 
    Läuft endlos, lässt sich per Maus/Touch anschubsen und
-   kehrt danach in die Grundrichtung zurück.
+   kehrt danach in die Grundrichtung zurück. Texte und Bilder
+   werden beim Ziehen nicht markiert (css/modules/marquee.css).
    ===================================================== */
 
 export function initDraggableMarquee() {
@@ -75,6 +76,9 @@ export function initDraggableMarquee() {
     }
 
     applyTimeScale();
+
+    // Bilder und Links nicht als „Geisterbild“ mitziehen (Firefox kennt das CSS dafür nicht)
+    wrapper.addEventListener("dragstart", (event) => event.preventDefault());
 
     // Drag: kurz beschleunigen, dann in Ruherichtung zurückfallen
     const marqueeObserver = Observer.create({
